@@ -1,0 +1,26 @@
+@charset "UTF-8";
+
+/* input:invalid { */
+/* 	border-color: red; */
+/* } */
+
+input:valid {
+	border-color: green;
+}
+
+.small.form-text-invalid {
+	color: red;
+	display: none;
+}
+
+input:invalid ~ .form-text-invalid {
+	display: block;
+}
+
+input:invalid+.form-text {
+	color: red;
+}
+
+input:valid+.form-text {
+	color: green;
+}

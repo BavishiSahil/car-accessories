@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<title>Edit Category</title>
+<style>
+.form-text-invalid {
+	color: red;
+	font-size: 12px;
+	display: none;
+}
+
+.form-text-invalid.show {
+	display: block;
+}
+</style>
+</head>
+<body>
+	<section>
+		<div class="add-category-section">
+			<h2>Edit Category</h2>
+			<form id="editCategoryForm"
+				th:action="@{'/admin/updatecategory/' + ${categories.pCatId}}"
+				method="POST" novalidate>
+				<div class="add-category-form-group">
+					<label for="category-name">Category Name</label> <input type="text"
+						id="category-name" name="pCatDesc"
+						th:value="${categories.pCatDesc}"
+						placeholder="Enter category name" required
+						pattern="^[a-zA-Z\s\-]+$"
+						title="Category name should only contain letters, spaces, and hyphens.">
+					<small class="form-text-invalid" id="categoryNameError">Category
+						name is required and should only contain letters, spaces, and
+						hyphens.</small>
+				</div>
+
+				<div class="add-category-form-group">
+					<label for="isactive">Is Active</label> <select id="isactive"
+						name="isActive" required>
+						<option value="" disabled>Select status</option>
+						<option value="true" th:selected="${categories.isActive == true}">Active</option>
+						<option value="false" th:selected="${categories.isActive == false}">Deactive</option>
+					</select> <small class="form-text-invalid" id="isActiveError">Please
+						select a valid status.</small>
+				</div>
+
+
+				<div class="add-category-form-buttons">
+					<button type="submit"
+						class="btn-manage-category btn-manage-category-primary">Save</button>
+					<button type="reset"
+						class="btn-manage-category btn-manage-category-secondary">Reset</button>
+				</div>
+			</form>
+		</div>
+
+		<script>
+			// Form validation function for category name
+			document
+					.getElementById("editCategoryForm")
+					.addEventListener(
+							"submit",
+							function(event) {
+								const categoryName = document
+										.getElementById("category-name").value;
+								const isActive = document
+										.getElementById("isactive").value;
+								const categoryNameError = document
+										.getElementById("categoryNameError");
+								const isActiveError = document
+										.getElementById("isActiveError");
+
+								// Reset error message visibility and validation flag
+								categoryNameError.classList.remove("show");
+								isActiveError.classList.remove("show");
+								let isValid = true;
+
+								// Check if the category name is empty or doesn't match the pattern (no numbers allowed)
+								if (!categoryName
+										|| !/^[a-zA-Z\s\-]+$/
+												.test(categoryName)) {
+									isValid = false;
+									categoryNameError.classList.add("show");
+									categoryNameError.innerText = 'Category name is required and should only contain letters, spaces, and hyphens (no numbers allowed).';
+								}
+
+								// Check if the 'Is Active' field is selected
+								if (!isActive) {
+									isValid = false;
+									isActiveError.classList.add("show");
+									isActiveError.innerText = 'Please select a valid status.';
+								}
+
+								// If the form is invalid, prevent submission
+								if (!isValid) {
+									event.preventDefault();
+								}
+							});
+
+			// Real-time validation for category name
+			document
+					.getElementById("category-name")
+					.addEventListener(
+							"input",
+							function() {
+								const categoryName = this.value;
+								const errorElement = document
+										.getElementById("categoryNameError");
+
+								// If the category name matches the pattern, hide the error
+								if (categoryName
+										&& /^[a-zA-Z\s\-]+$/.test(categoryName)) {
+									errorElement.classList.remove("show");
+								} else {
+									errorElement.classList.add("show");
+									errorElement.innerText = 'Category name is required and should only contain letters, spaces, and hyphens (no numbers allowed).';
+								}
+							});
+
+			// Real-time validation for 'Is Active' field
+			document
+					.getElementById("isactive")
+					.addEventListener(
+							"change",
+							function() {
+								const isActive = this.value;
+								const isActiveError = document
+										.getElementById("isActiveError");
+
+								// If a valid option is selected, hide the error
+								if (isActive) {
+									isActiveError.classList.remove("show");
+								} else {
+									isActiveError.classList.add("show");
+									isActiveError.innerText = 'Please select a valid status.';
+								}
+							});
+		</script>
+
+
+
+	</section>
+
+</body>
+</html>

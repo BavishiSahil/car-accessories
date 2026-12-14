@@ -1,0 +1,93 @@
+@charset "UTF-8";
+
+/* body { */
+/* 	min-height: 100vh; */
+/* 	padding: 2rem; */
+/* } */
+.invoice-container {
+	max-width: 1000px;
+	margin: 0 auto;
+	background-color: #ffffff;
+	border-radius: 1.5rem;
+	overflow: hidden;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.invoice-header {
+	position: relative;
+	background-color: #4d4e57;
+	color: white;
+	padding: 2rem;
+	overflow: hidden;
+}
+
+.invoice-header::before, .invoice-header::after {
+	/* 	content: ''; */
+	position: absolute;
+	top: 0;
+	width: 50%;
+	height: 100%;
+	background-color: #4d4e57;
+	/* 	transform: skew(-30deg); */
+}
+
+.invoice-header::before {
+	left: -25%;
+}
+
+.invoice-header::after {
+	right: -25%;
+}
+
+.invoice-content {
+	position: relative;
+	z-index: 1;
+}
+
+.table th {
+	background-color: #f3f4f6;
+}
+
+.table td, .table th {
+	white-space: nowrap; /* Prevent wrapping for all fields */
+	font-size: 14px; /* Adjust font size */
+	padding: 8px; /* Maintain spacing */
+}
+
+.table td:nth-child(2) {
+	white-space: normal; /* Allow wrapping for the description column */
+	word-break: break-word; /* Break long words if necessary */
+	max-width: 500px; /* Set a reasonable max width */
+}
+
+.table tfoot td {
+	font-weight: bold;
+	white-space: nowrap; /* Prevent wrapping */
+}
+
+.table tfoot td:last-child {
+	text-align: right; /* Align values to the right */
+	min-width: 120px; /* Ensure enough space */
+}
+
+.btn-download {
+	transition: all 0.3s ease;
+}
+
+.btn-download:hover {
+	transform: scale(1.05);
+}
+
+@media print {
+	body {
+		background: none;
+		padding: 0;
+	}
+	.invoice-container {
+		box-shadow: none;
+		border-radius: 0;
+	}
+	.btn-download {
+		display: none;
+	}
+}

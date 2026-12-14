@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="Base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave a Review</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+   
+</head>
+<body>
+    <section>
+    <div class="container">
+        <div class="review-form">
+            <h5>Leave a Review</h5>
+            <p>Your email address will not be published. Required fields are marked *</p>
+            <form th:action="@{/user/submitreview}" method="POST">
+                <div class="form-group">
+                    <label for="reviewer-name">Your Name *</label>
+                    <input type="text" readonly th:value="${user.uName}" class="form-control" id="reviewer-name" name="reviewer-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reviewer-email">Your Email *</label>
+                    <input type="email" readonly class="form-control" th:value="${user.uEmail}" id="reviewer-email" name="reviewer-email" required>
+                </div>
+                
+                 <div class="form-group" hidden>
+                    <label>Product Id *</label>
+                    <input type="email" readonly class="form-control" th:value="${pId}"  name="pId">
+                </div>
+                
+                
+                <div class="form-group">
+                    <label for="review-rating">Your Rating *</label>
+                    <div id="review-rating" class="rating">
+                        <i class="far fa-star" onclick="rate(1)"></i>
+                        <i class="far fa-star" onclick="rate(2)"></i>
+                        <i class="far fa-star" onclick="rate(3)"></i>
+                        <i class="far fa-star" onclick="rate(4)"></i>
+                        <i class="far fa-star" onclick="rate(5)"></i>
+                    </div>
+                    <input type="number" hidden id="rating" name="rating" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="review-comments">Your Review *</label>
+                    <textarea class="form-control" id="review-comments" name="feedbackContent" rows="4" required></textarea>
+                </div>
+                <button type="submit">Leave Your Review</button>
+            </form>
+        </div>
+        </div>
+
+    <script type="text/javascript">
+        // Function to handle rating stars
+        function rate(stars) {
+            const ratingInput = document.getElementById('rating');
+            const starsElements = document.querySelectorAll('#review-rating i');
+            ratingInput.value = stars;
+
+            starsElements.forEach((star, index) => {
+                star.classList.toggle('fas', index < stars);
+                star.classList.toggle('far', index >= stars);
+            });
+        }
+    </script>
+    </section>
+</body>
+</html>

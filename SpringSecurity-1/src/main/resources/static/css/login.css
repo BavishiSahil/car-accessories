@@ -1,0 +1,148 @@
+@charset "UTF-8";
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Poppins', sans-serif;
+}
+
+#alertBox {
+	width: 50%; /* Set a fixed width */
+	margin: 0 auto; /* Center horizontally */
+	margin-top: 20px;
+	padding: 15px;
+	font-size: 16px;
+	box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+	/* Optional shadow for aesthetics */
+	transition: opacity 0.5s ease-in-out; /* Smooth fade-out effect */
+}
+
+.alert-error {
+	color: #fff;
+	background-color: #f44336; /* Red */
+	padding: 15px;
+	margin-bottom: 20px;
+	border-radius: 5px;
+	text-align: center;
+}
+
+/* body { */
+/*   height: 100vh; */
+/*   display: flex; */
+/*   justify-content: center; */
+/*   align-items: center; */
+/*   padding: 10px; */
+/*   background: linear-gradient(135deg, #71b7e6, #9b59b6); */
+/* } */
+.container {
+	max-width: 500px !important;
+	width: 100% !important;
+	background-color: #005eff3d;
+	padding: 25px 30px;
+	border-radius: 5px;
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+.container .title {
+	font-size: 25px;
+	font-weight: 500;
+	position: relative;
+	color: black;
+}
+
+.container .title::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	height: 3px;
+	width: 30px;
+	border-radius: 5px;
+	background: linear-gradient(135deg, #71b7e6, #9b59b6);
+}
+
+.content form .user-details {
+	display: block; /* Change to block for vertical stacking */
+}
+
+form .user-details .input-box {
+	margin-bottom: 15px; /* Space between fields */
+	width: 100%; /* Full width */
+}
+
+form .input-box span.details {
+	display: block;
+	font-weight: 500;
+	margin-bottom: 5px;
+	color: black;
+}
+
+form .user-details .input-box:first-child {
+	margin-top: 20px; /* Adjust the value as needed */
+}
+
+.user-details .input-box input {
+	height: 45px;
+	width: 100%;
+	outline: none;
+	font-size: 16px;
+	border-radius: 5px;
+	padding-left: 15px;
+	border: 1px solid #ccc;
+	border-bottom-width: 2px;
+	transition: all 0.3s ease;
+	color: black;
+}
+
+.user-details .input-box input:focus, .user-details .input-box input:valid
+	{
+	border-color: #9b59b6;
+}
+
+form .button {
+	height: 45px;
+	margin: 35px 0;
+}
+
+form .button input {
+	height: 100%;
+	width: 100%;
+	border-radius: 5px;
+	border: none;
+	color: #000;
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: 1px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	background: linear-gradient(135deg, #71b7e6, #9b59b6);
+}
+
+form .button input:hover {
+	background: linear-gradient(-135deg, #71b7e6, #9b59b6);
+}
+
+/* Media queries for responsive design */
+@media ( max-width : 584px) {
+	.container {
+		max-width: 100%;
+	}
+	form .user-details .input-box {
+		margin-bottom: 15px;
+		width: 100%;
+	}
+	.content form .user-details {
+		max-height: 300px;
+		overflow-y: scroll;
+	}
+	.user-details::-webkit-scrollbar {
+		width: 5px;
+	}
+}
+
+@media ( max-width : 459px) {
+	.container .content .category {
+		flex-direction: column;
+	}
+}

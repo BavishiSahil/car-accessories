@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Management</title>
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="bg-light">
+	<section>
+
+		<!-- Error Alert -->
+		<div th:if="${errorMsg}" id="alertBox"
+			class="alert alert-danger text-center" role="alert">
+			<p th:text="${errorMsg}"></p>
+		</div>
+
+		<!-- Success Alert -->
+		<div th:if="${successMsg}" id="successBox"
+			class="alert alert-success text-center" role="alert">
+			<p th:text="${successMsg}"></p>
+		</div>
+
+
+		<!-- Card Container -->
+		<div class="container mt-4">
+			<div class="card p-4 shadow-sm">
+				<h2 class="text-center">Admin Management</h2>
+
+				<!-- Search Bar and Add Button -->
+				<!-- Search Bar and Add Button -->
+				<div class="d-flex justify-content-between align-items-center my-3">
+					<button class="btn btn-primary ms-auto"
+						th:onclick="|window.location.href='/admin/registeradmin'|">
+						Add Admin</button>
+				</div>
+
+
+				<!-- Admin Table -->
+				<table class="table table-bordered table-striped">
+					<thead class="table-dark">
+						<tr>
+							<th>Id</th>
+							<th>Admin Name</th>
+							<th>Contact Number</th>
+							<th>Email</th>
+							<th>Gender</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody id="adminTable">
+						<tr th:if="${allAdmin == null or #lists.isEmpty(allAdmin)}">
+							<td colspan="6" class="text-center text-danger">No Admin
+								present</td>
+						</tr>
+
+						<!-- Loop through allAdmin list -->
+						<tr th:each="admin, iterStat : ${allAdmin}">
+							<td th:text="${admin.uId}"></td>
+							<td th:text="${admin.uName}"></td>
+							<td th:text="${admin.uContactNumber}"></td>
+							<td th:text="${admin.uEmail}"></td>
+							<td
+								th:text="${admin.uGender == 'M' ? 'Male' : (admin.uGender == 'F' ? 'Female' : 'Other')}"></td>
+							<td>
+								<!-- Delete button with confirmation prompt -->
+								<button class="btn btn-danger btn-sm"
+									th:onclick="|confirmDelete(${admin.uId})|">Delete</button>
+							</td>
+
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<script>
+			function confirmDelete(userId) {
+				let isConfirmed = confirm("Are you sure you want to delete this admin?");
+				if (isConfirmed) {
+					window.location.href = '/admin/removeadmin/' + userId;
+				}
+			}
+			
+			
+			
+			 document.addEventListener("DOMContentLoaded", function() {
+			        let errorBox = document.getElementById("alertBox");
+			        let successBox = document.getElementById("successBox");
+
+			        if (errorBox) {
+			            setTimeout(() => { errorBox.style.display = "none"; }, 3000);
+			        }
+			        
+			        if (successBox) {
+			            setTimeout(() => { successBox.style.display = "none"; }, 3000);
+			        }
+			    });
+			    
+		</script>
+
+	</section>
+</body>
+</html>

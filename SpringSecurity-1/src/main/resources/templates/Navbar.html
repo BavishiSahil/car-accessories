@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="index::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<title>Car Decor</title>
+</head>
+<body>
+	<section class="section">
+		<!-- Topbar Start -->
+		<div class="container-fluid">
+			<div class="row bg-secondary py-2 px-xl-5">
+				<div class="col-lg-6 d-none d-lg-block">
+					<div class="d-inline-flex align-items-center">
+						<a class="text-dark" href="">FAQs</a> <span
+							class="text-muted px-2">|</span> <a class="text-dark" href="">Help</a>
+						<span class="text-muted px-2">|</span> <a class="text-dark"
+							href="">Support</a>
+					</div>
+				</div>
+				<div class="col-lg-6 text-center text-lg-right">
+					<div class="d-inline-flex align-items-center">
+						<a class="text-dark px-2" href=""> <i
+							class="fab fa-facebook-f"></i>
+						</a> <a class="text-dark px-2" href=""> <i class="fab fa-twitter"></i>
+						</a> <a class="text-dark px-2" href=""> <i
+							class="fab fa-linkedin-in"></i>
+						</a> <a class="text-dark px-2" href=""> <i
+							class="fab fa-instagram"></i>
+						</a> <a class="text-dark pl-2" href=""> <i class="fab fa-youtube"></i>
+						</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="row align-items-center py-3 px-xl-5">
+				<div class="col-lg-3 d-none d-lg-block">
+					<a href="" class="text-decoration-none">
+						<h1 class="m-0 display-5 font-weight-semi-bold">
+							<span class="text-primary font-weight-bold border px-3 mr-1">Car</span>Decor
+						</h1>
+					</a>
+				</div>
+				<div class="col-lg-6 col-6 text-left">
+					<form action="">
+						<div class="input-group">
+							<input type="text" class="form-control"
+								placeholder="Search for products">
+							<div class="input-group-append">
+								<span class="input-group-text bg-transparent text-primary">
+									<i class="fa fa-search"></i>
+								</span>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="col-lg-3 col-6 text-right">
+					<a href="#" class="btn border"> <i
+						class="fas fa-user text-primary"></i> <span class="badge">0</span>
+					</a> <a href="#" class="btn border"> <i
+						class="fas fa-heart text-primary"></i> <span class="badge">0</span>
+					</a> <a href="#" class="btn border"> <i
+						class="fas fa-shopping-cart text-primary"></i> <span class="badge">0</span>
+					</a>
+				</div>
+
+				<!-- Navbar Start -->
+
+
+				<nav
+					class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0 ml-3">
+					<a href="" class="text-decoration-none d-block d-lg-none">
+						<h1 class="m-0 display-5 font-weight-semi-bold">
+							<span class="text-primary font-weight-bold border px-3 mr-1">E</span>Shopper
+						</h1>
+					</a>
+					<button type="button" class="navbar-toggler" data-toggle="collapse"
+						data-target="#navbarCollapse">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+					<div class="collapse navbar-collapse justify-content-between"
+						id="navbarCollapse">
+						<div class="navbar-nav mr-auto py-0">
+							<a href="index.html" class="nav-item nav-link active">Home</a> <a
+								href="shop.html" class="nav-item nav-link">Shop</a> <a
+								href="detail.html" class="nav-item nav-link">Shop Detail</a>
+							<div class="nav-item dropdown">
+								<a href="#" class="nav-link dropdown-toggle"
+									data-toggle="dropdown">Pages</a>
+								<div class="dropdown-menu rounded-0 m-0">
+									<a href="cart.html" class="dropdown-item">Shopping Cart</a> <a
+										href="checkout.html" class="dropdown-item">Checkout</a>
+								</div>
+							</div>
+							<a href="contact.html" class="nav-item nav-link">Contact</a>
+						</div>
+						<div class="navbar-nav ml-auto py-0">
+							<a href="" class="nav-item nav-link">Login</a> <a href=""
+								class="nav-item nav-link">Register</a>
+						</div>
+					</div>
+				</nav>
+
+			</div>
+		</div>
+
+		<!-- Topbar End -->
+		
+		
+		
+		
+		
+		<div class="container-fluid mb-5">
+		<div class="row border-top px-xl-5">
+			<!-- Categories Button -->
+			<a
+				class="btn shadow-none d-flex align-items-center justify-content-between text-black w-100"
+				style="background-color: #005eff3d;">Categories :</a>
+
+			<!-- Navbar with Dropdowns -->
+			<nav class="navbar navbar-expand-lg navbar-light bg-light">
+				<button class="navbar-toggler" type="button"
+					data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+					aria-controls="navbarCollapse" aria-expanded="false"
+					aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<!-- Dropdown Categories -->
+				<div class="collapse navbar-collapse justify-content-between"
+					id="navbarCollapse">
+					<div class="navbar-nav me-auto py-0">
+
+						<!-- Exterior Dropdown -->
+						<div class="nav-item dropdown">
+							<a href="#" class="nav-link dropdown-toggle"
+								data-bs-toggle="dropdown">Exterior <i
+								class="fa fa-angle-down float-right mt-1"></i></a>
+							<div
+								class="dropdown-menu bg-secondary border-0 dropdownln rounded-0  m-0">
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Body</h6>
+									<a href="#" class="dropdown-item">Car Covers</a> <a href="#"
+										class="dropdown-item">Car Door Guards</a> <a href="#"
+										class="dropdown-item">Car Roof Rails</a> <a href="#"
+										class="dropdown-item">Car Roof Top Box</a> <a href="#"
+										class="dropdown-item">Wraps, Stickers & Films</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Lights</h6>
+									<a href="#" class="dropdown-item">Car Headlights</a> <a
+										href="#" class="dropdown-item">Emergency & Warning Lights</a>
+									<a href="#" class="dropdown-item">Fog Car Lights</a> <a
+										href="#" class="dropdown-item">Replacement Bulbs &
+										Indicators</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Tires</h6>
+									<a href="#" class="dropdown-item">Air Compressors</a> <a
+										href="#" class="dropdown-item">Car Foot Pumps</a> <a href="#"
+										class="dropdown-item">Tire Gauges</a> <a href="#"
+										class="dropdown-item">Tyre Inflators</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Others</h6>
+									<a href="#" class="dropdown-item">Car Horn</a> <a href="#"
+										class="dropdown-item">Wiper Blades</a>
+								</div>
+							</div>
+						</div>
+
+						<!-- Interior Dropdown -->
+						<div class="nav-item dropdown">
+							<a href="#" class="nav-link dropdown-toggle"
+								data-bs-toggle="dropdown">Interior <i
+								class="fa fa-angle-down float-right mt-1"></i></a>
+							<div
+								class="dropdown-menu bg-secondary border-0 dropdownln rounded-0 m-0">
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Seats</h6>
+									<a href="#" class="dropdown-item">Seat Covers</a> <a href="#"
+										class="dropdown-item">Car Cushions</a> <a href="#"
+										class="dropdown-item">Steering Covers</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Dashboard</h6>
+									<a href="#" class="dropdown-item">Dashboard Mats</a> <a
+										href="#" class="dropdown-item">Dashboard Cleaners</a> <a
+										href="#" class="dropdown-item">Interior Lighting</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Storage</h6>
+									<a href="#" class="dropdown-item">Car Organizers</a> <a
+										href="#" class="dropdown-item">Cargo Nets</a> <a href="#"
+										class="dropdown-item">Trunk Liners</a>
+								</div>
+							</div>
+						</div>
+
+						<!-- Auto Detailing & Care Dropdown -->
+						<div class="nav-item dropdown">
+							<a href="#" class="nav-link dropdown-toggle"
+								data-bs-toggle="dropdown">Auto Detailing & Care <i
+								class="fa fa-angle-down float-right mt-1"></i></a>
+							<div
+								class="dropdown-menu bg-secondary dropdownln border-0 rounded-0  m-0">
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Cleaning</h6>
+									<a href="#" class="dropdown-item">Car Wash</a> <a href="#"
+										class="dropdown-item">Cleaning Kits</a> <a href="#"
+										class="dropdown-item">Glass Cleaners</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Polishing</h6>
+									<a href="#" class="dropdown-item">Polishes</a> <a href="#"
+										class="dropdown-item">Waxes</a> <a href="#"
+										class="dropdown-item">Scratch Removers</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Protection</h6>
+									<a href="#" class="dropdown-item">Paint Protection</a> <a
+										href="#" class="dropdown-item">Windshield Treatment</a>
+								</div>
+							</div>
+						</div>
+
+						<!-- Audio & Electronics Dropdown -->
+						<div class="nav-item dropdown">
+							<a href="#" class="nav-link dropdown-toggle"
+								data-bs-toggle="dropdown">Audio & Electronics <i
+								class="fa fa-angle-down float-right mt-1"></i></a>
+							<div
+								class="dropdown-menu bg-secondary border-0 dropdownln rounded-0  m-0">
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Audio</h6>
+									<a href="#" class="dropdown-item">Speakers</a> <a href="#"
+										class="dropdown-item">Amplifiers</a> <a href="#"
+										class="dropdown-item">Subwoofers</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Security</h6>
+									<a href="#" class="dropdown-item">Car Alarms</a> <a href="#"
+										class="dropdown-item">GPS Systems</a> <a href="#"
+										class="dropdown-item">Dash Cams</a>
+								</div>
+								<div class="dropdown-col">
+									<h6 class="dropdown-header">Navigation</h6>
+									<a href="#" class="dropdown-item">GPS Devices</a> <a href="#"
+										class="dropdown-item">In-dash Navigation</a>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</nav>
+		</div>
+
+		<!-- Carousel Section -->
+		<div id="header-carousel" class="carousel slide"
+			data-bs-ride="carousel">
+			<!-- Carousel Indicators -->
+			<ol class="carousel-indicators">
+				<li data-bs-target="#header-carousel" data-bs-slide-to="0"
+					class="active"></li>
+				<li data-bs-target="#header-carousel" data-bs-slide-to="1"></li>
+				<li data-bs-target="#header-carousel" data-bs-slide-to="2"></li>
+			</ol>
+
+			<!-- Carousel Inner -->
+			<div class="carousel-inner ml-2 mx-auto d-block"
+				style="width: 100%; height: 800px;">
+				<!-- First Slide -->
+				<div class="carousel-item active">
+					<img class="carousel-image img-fluid w-80" src="img/Slide1.jpg"
+						alt="Image">
+					<div
+						class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+						<div class="p-3" style="max-width: 700px;">
+							<h4 class="text-light text-uppercase font-weight-medium mb-3">10%
+								Off Your First Order</h4>
+							<h3 class="display-4 text-white font-weight-semi-bold mb-4">Fashionable
+								Dress</h3>
+							<a href="" class="btn btn-light py-2 px-3">Shop Now</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Second Slide -->
+				<div class="carousel-item">
+					<img class="carousel-image img-fluid w-100" src="img/slide2.jpg"
+						alt="Image">
+					<div
+						class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+						<div class="p-3" style="max-width: 700px;">
+							<h4 class="text-light text-uppercase font-weight-medium mb-3">10%
+								Off Your First Order</h4>
+							<h3 class="display-4 text-white font-weight-semi-bold mb-4">Reasonable
+								Price</h3>
+							<a href="" class="btn btn-light py-2 px-3">Shop Now</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Third Slide -->
+				<div class="carousel-item">
+					<img class="carousel-image img-fluid w-100" src="img/Slide3.jpg"
+						alt="Image">
+					<div
+						class="carousel-caption d-flex flex-column align-items-center justify-content-center">
+						<div class="p-3" style="max-width: 700px;">
+							<h4 class="text-light text-uppercase font-weight-medium mb-3">10%
+								Off Your First Order</h4>
+							<h3 class="display-4 text-white font-weight-semi-bold mb-4">Best
+								Deals</h3>
+							<a href="" class="btn btn-light py-2 px-3">Shop Now</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Carousel Controls -->
+			<a class="carousel-control-prev" href="#header-carousel"
+				role="button" data-bs-slide="prev">
+				<div class="btn btn-dark" style="width: 45px; height: 45px;">
+					<span class="carousel-control-prev-icon mb-n2"></span>
+				</div>
+			</a> <a class="carousel-control-next" href="#header-carousel"
+				role="button" data-bs-slide="next">
+				<div class="btn btn-dark" style="width: 45px; height: 45px;">
+					<span class="carousel-control-next-icon mb-n2"></span>
+				</div>
+			</a>
+		</div>
+	</div>
+	</section>
+
+</body>
+</html>

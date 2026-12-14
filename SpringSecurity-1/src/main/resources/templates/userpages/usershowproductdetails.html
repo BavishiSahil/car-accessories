@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="Base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details - Car Accessory Store</title>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<!-- Bootstrap and jQuery scripts -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script
+	src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+
+
+
+</head>
+<body>
+	<section>
+		<div class="container body-color">
+			<!-- Product Details Section -->
+			<div class="container">
+				<div class="row">
+					<!-- Product Gallery -->
+					<div class="col-lg-5">
+						<div class="product-gallery">
+							<!-- Main Image Display -->
+							<div th:if="${product.get().pImage[0] != null}">
+								<img th:src="@{${product.get().pImage[0].iPath}}"
+									class="main-image img-fluid" alt="Product Main Image">
+							</div>
+							<div th:if="${product.get().pImage[0] == null}" class="no-image">
+								<span>No Image Available</span>
+							</div>
+
+							<!-- Thumbnail Images -->
+							<div class="thumbnail-images"
+								th:if="${product.get().pImage != null and not product.get().pImage.isEmpty()}">
+								<th:block th:each="img : ${product.get().pImage}">
+									<img th:src="@{${img.iPath}}" alt="Thumbnail Image"
+										onclick="changeMainImage(this)">
+								</th:block>
+							</div>
+
+							<!-- Display message when no images are available -->
+							<div
+								th:if="${product.get().pImage == null or product.get().pImage.isEmpty()}"
+								class="no-image">
+								<span>No Image Available</span>
+							</div>
+						</div>
+					</div>
+
+
+
+
+					<!-- Product Information -->
+					<div class="col-lg-7">
+						<div class="product-info">
+							<h2
+								th:text="${product.get().pName != null ? product.get().pName : 'Default Product Name'}"></h2>
+							<p class="text-muted"
+								th:text="${product.get().pCategory.pCatDesc != null ? 'Category: ' + product.get().pCategory.pCatDesc : 'Category not available'}"></p>
+							<div class="rating mb-2">
+								<th:block th:if="${not #lists.isEmpty(productallrfs)}">
+									<th:block
+										th:with="averageRating=${#aggregates.avg(productallrfs.![rate])}">
+										<th:block th:each="i : ${#numbers.sequence(1,5)}">
+											<i
+												th:class="${i <= averageRating ? 'fas fa-star' : (i - 0.5 <= averageRating ? 'fas fa-star-half-alt' : 'far fa-star')}"></i>
+										</th:block>
+										<span class="ml-2"
+											th:text="${#numbers.formatDecimal(averageRating, 1, 1)}"></span>
+									</th:block>
+								</th:block>
+								<th:block th:if="${#lists.isEmpty(productallrfs)}">
+									<p>No ratings available.</p>
+								</th:block>
+							</div>
+
+							<h4 class="text-danger"
+								th:text="'₹ ' +${product.get().pStock != null and product.get().pStock.size() > 0 ? product.get().pStock.get(0).psPrice : 'No Stock Available'}">$149.99</h4>
+
+							<p
+								th:text="${product.get().pDescription != null ? product.get().pDescription : 'No description available.'}"></p>
+
+
+
+
+							<div class="button-group mt-4">
+								<!-- Add to Cart Form -->
+								<form th:action="@{/user/add}" method="POST"
+									style="display: inline;" id="add-to-cart-form">
+									<div class="form-group d-flex align-items-center mb-4">
+										<label for="quantity" class="me-3"
+											style="font-weight: 500; color: #495057;">Quantity:</label> <input
+											type="number" id="quantity" name="quantity"
+											class="form-control form-control-lg"
+											style="width: 6em; border-radius: 25px; padding: 10px; background-color: #f8f9fa; border: 2px solid #6c757d; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);"
+											value="1" min="1" required oninput="validateQuantity()">
+										<span id="error-message"
+											style="color: red; font-size: 0.9em; display: none;">Quantity
+											must be at least 1.</span>
+									</div>
+
+									<input type="text" th:value="${product.get().pId}"
+										name="productId" hidden> <input type="text"
+										th:value="2" name="userId" hidden>
+
+							
+
+									<!-- Add to Cart Button (Only visible when stock is available) -->
+									<button type="submit"
+										class="btn btn-success btn-lg rounded-pill shadow-lg px-4 py-2"
+										style="background: linear-gradient(to right, #6a11cb, #2575fc); border: none; transition: background-color 0.3s ease;"
+										th:if="${product.get().pStock != null and not #lists.isEmpty(product.get().pStock) and product.get().pStock[0].psQty != null and product.get().pStock[0].psQty > 0}">
+										<i class="fas fa-shopping-cart" style="color: #fff;"></i> <span
+											class="ms-2" style="color: #fff;">Add to Cart</span>
+									</button>
+
+									<!-- No Stock Available Button (Only visible when stock is 0) -->
+									<button type="button"
+										class="btn btn-danger btn-lg rounded-pill shadow-lg px-4 py-2"
+										style="background: linear-gradient(to right, #ff416c, #ff4b2b); border: none; transition: background-color 0.3s ease;"
+										th:if="${product.get().pStock == null or #lists.isEmpty(product.get().pStock) or product.get().pStock[0].psQty == null or product.get().pStock[0].psQty == 0}">
+										<i class="fas fa-ban" style="color: #fff;"></i> <span
+											class="ms-2" style="color: #fff;">No Stock Available</span>
+									</button>
+
+
+
+
+
+								</form>
+
+								<!-- Add to Wishlist Form -->
+								<form th:action="@{'/user/wishlist/'+${product.get().pId}}"
+									method="GET" style="display: inline; margin-left: 10px;">
+									<button type="submit"
+										class="btn btn-primary btn-lg rounded-pill shadow-lg px-4 py-2"
+										style="background: linear-gradient(to right, #6a11cb, #2575fc); border: none; transition: background-color 0.3s ease;">
+										<i class="fas fa-heart" style="color: #fff;"></i> <span
+											class="ms-2" style="color: #fff;">Add to Wishlist</span>
+									</button>
+								</form>
+							</div>
+
+
+
+
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- 			<!-- Specifications Section -->
+			<!-- 			<div class="specifications mt-5"> -->
+			<!-- 				<h3>Specifications</h3> -->
+
+			<!-- 			</div> -->
+
+
+
+
+			<div class="container mt-5">
+				<!-- Tabs Navigation -->
+				<ul class="nav nav-tabs" id="productTab" role="tablist">
+					<li class="nav-item"><a class="nav-link active"
+						id="specification-tab" data-toggle="tab" href="#specification"
+						role="tab">Specification</a></li>
+					<li class="nav-item"><a class="nav-link " id="description-tab"
+						data-toggle="tab" href="#description" role="tab">Description</a></li>
+					<!-- 					<li class="nav-item"><a class="nav-link" id="information-tab" -->
+					<!-- 						data-toggle="tab" href="#information" role="tab">Information</a></li> -->
+					<li class="nav-item"><a class="nav-link" id="reviews-tab"
+						data-toggle="tab" href="#reviews" role="tab"> Reviews (<span
+							th:text="${productallrfs != null ? #lists.size(productallrfs) : 0}">0</span>)
+					</a></li>
+
+
+				</ul>
+
+				<!-- Tabs Content -->
+				<div class="tab-content-container">
+					<div class="tab-content" id="productTabContent">
+
+						<!-- Specification Tab -->
+						<div class="tab-pane fade show active" id="specification"
+							role="tabpanel">
+							<h5>Specification</h5>
+							<ul class="list-unstyled">
+								<th:block th:each="feature : ${product.get().pFeature}">
+									<li><span
+										th:text="${feature.fName != null ? feature.fName : 'No Feature'}"></span>
+										: <span
+										th:text="${feature.fDescription != null ? feature.fDescription : 'No Description'}"></span>
+									</li>
+								</th:block>
+							</ul>
+						</div>
+
+
+						<!-- Description Tab -->
+						<div class="tab-pane fade" id="description" role="tabpanel">
+							<h5>Product Description</h5>
+							<p
+								th:text="${product.get().pDescription != null ? product.get().pDescription : 'No long description available.'}">
+								Long description here.</p>
+
+							<!-- Image Descriptions Section -->
+							<div>
+								<h5>Image Descriptions</h5>
+								<div style="display: flex; gap: 15px; flex-wrap: wrap;">
+									<div th:each="image : ${product.get().pImage}"
+										style="border: 1px solid #ddd; padding: 10px; border-radius: 8px; text-align: center; width: 180px; background-color: #f9f9f9;">
+										<img th:src="@{${image.iPath}}" alt="Product Image"
+											style="width: 150px; height: auto; border-radius: 5px;" />
+										<p
+											style="font-size: 16px; margin-top: 5px; color: #333; word-wrap: break-word; max-width: 150px; overflow: hidden; text-overflow: ellipsis;">
+											<th:block
+												th:text="${image.iDescription != null ? image.iDescription : 'No description available.'}"></th:block>
+										</p>
+									</div>
+								</div>
+							</div>
+
+
+						</div>
+
+
+
+
+						<!-- Information Tab -->
+						<!-- 						<div class="tab-pane fade" id="information" role="tabpanel"> -->
+						<!-- 							<h5>Additional Information</h5> -->
+						<!-- 													<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. -->
+						<!-- 														Nulla eget lacus nisi. Vivamus in quam sit amet urna tincidunt -->
+						<!-- 														tempor.</p> -->
+						<!-- 							<ul class="list-unstyled"> -->
+						<!-- 								<th:block th:each="feature : ${product.get().pFeature}"> -->
+						<!-- 									<li><span -->
+						<!-- 										th:text="${feature.fName != null ? feature.fName : 'No Feature'}"></span> -->
+						<!-- 										: <span -->
+						<!-- 										th:text="${feature.fDescription != null ? feature.fDescription : 'No Description'}"></span> -->
+						<!-- 									</li> -->
+						<!-- 								</th:block> -->
+						<!-- 							</ul> -->
+						<!-- 						</div> -->
+
+						<!-- Reviews Tab -->
+						<div class="tab-pane fade" id="reviews" role="tabpanel">
+							<h5>Reviews</h5>
+
+							<th:block
+								th:if="${productallrfs == null or #lists.isEmpty(productallrfs)}">
+								<p>No reviews available.</p>
+							</th:block>
+
+							<th:block
+								th:unless="${productallrfs == null or #lists.isEmpty(productallrfs)}">
+								<div class="reviews-container">
+									<th:block th:each="productallrf : ${productallrfs}">
+										<div class="review-item">
+											<img th:src="@{'https://dummyimage.com/50'}"
+												alt="Reviewer Image">
+											<div class="review-content">
+												<div>
+													<span class="reviewer-name"> <th:block
+															th:if="${productallrf.user != null and productallrf.user.uName != null}"
+															th:text="${productallrf.user.uName}"></th:block> <th:block
+															th:unless="${productallrf.user != null and productallrf.user.uName != null}">
+                                    Anonymous
+                                </th:block>
+													</span> <span class="review-date"> <th:block
+															th:if="${productallrf.dateTime != null}"
+															th:text="'- ' + ${#temporals.format(productallrf.dateTime, 'd MMM yyyy')}"></th:block>
+														<th:block th:unless="${productallrf.dateTime != null}">- No date available</th:block>
+													</span>
+												</div>
+
+												<!-- Rating -->
+												<div class="rating">
+													<th:block th:each="i : ${#numbers.sequence(1,5)}">
+														<i
+															th:class="${(productallrf.rate != null and productallrf.rate >= i) ? 'fas fa-star' : 'far fa-star'}"></i>
+													</th:block>
+												</div>
+
+												<p>
+													<th:block th:if="${productallrf.feedbackContent != null}"
+														th:text="${productallrf.feedbackContent}"></th:block>
+													<th:block
+														th:unless="${productallrf.feedbackContent != null}">
+                                No feedback provided.
+                            </th:block>
+												</p>
+											</div>
+										</div>
+									</th:block>
+								</div>
+							</th:block>
+						</div>
+
+
+
+
+
+					</div>
+				</div>
+			</div>
+
+
+			<!-- Related Products Section -->
+			<!-- 			<div class="related-products mt-5"> -->
+			<!-- 				<h3>Related Products</h3> -->
+			<!-- 				<div class="row"> -->
+			<!-- 					<div class="col-md-3"> -->
+			<!-- 						<div class="card mb-4"> -->
+			<!-- 							<img src="images/related1.jpg" class="card-img-top" -->
+			<!-- 								alt="Related Product Image"> -->
+			<!-- 							<div class="card-body"> -->
+			<!-- 								<h5 class="card-title">Universal Sun Shade</h5> -->
+			<!-- 								<p class="card-text text-danger">$19.99</p> -->
+			<!-- 								<a href="/product/1" class="btn btn-sm btn-primary">View -->
+			<!-- 									Details</a> -->
+			<!-- 							</div> -->
+			<!-- 						</div> -->
+			<!-- 					</div> -->
+			<!-- 					<div class="col-md-3"> -->
+			<!-- 						<div class="card mb-4"> -->
+			<!-- 							<img src="images/related2.jpg" class="card-img-top" -->
+			<!-- 								alt="Related Product Image"> -->
+			<!-- 							<div class="card-body"> -->
+			<!-- 								<h5 class="card-title">Seat Covers Set</h5> -->
+			<!-- 								<p class="card-text text-danger">$39.99</p> -->
+			<!-- 								<a href="/product/2" class="btn btn-sm btn-primary">View -->
+			<!-- 									Details</a> -->
+			<!-- 							</div> -->
+			<!-- 						</div> -->
+			<!-- 					</div> -->
+			<!-- 				</div> -->
+			<!-- 			</div> -->
+
+
+			<!-- Customer Support Section -->
+			<div class="customer-support mt-5 bg-light p-4 text-center">
+				<h4>Need Help?</h4>
+				<p>Our support team is here to help you with any questions you
+					may have.</p>
+				<a th:href="@{/contact}" class="btn btn-outline-primary">Contact
+					Us</a>
+			</div>
+		</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<script>
+		
+		function validateQuantity() {
+	        var quantity = document.getElementById('quantity').value;
+	        var errorMessage = document.getElementById('error-message');
+
+	        // Check if the quantity is less than 1, empty, or not an integer
+	        if (quantity < 1 || quantity === "" || !Number.isInteger(parseFloat(quantity)) || quantity % 1 !== 0 || quantity.includes('.')) {
+	            errorMessage.style.display = "inline";  // Show error message
+	            document.getElementById('add-to-cart-form').querySelector('button[type="submit"]').disabled = true;  // Disable the submit button
+	        } else {
+	            errorMessage.style.display = "none";  // Hide error message
+	            document.getElementById('add-to-cart-form').querySelector('button[type="submit"]').disabled = false;  // Enable the submit button
+	        }
+	    }
+
+	    // Trigger validation on page load to ensure correct state
+	    window.onload = validateQuantity;
+		
+					// Function to change main image on thumbnail click
+					 
+      			  	function changeMainImage(thumbnail) {
+            			document.querySelector('.main-image').src = thumbnail.src;
+        			}
+					
+					function rate(stars) {
+				        const ratingInput = document.getElementById('rating');
+				        const starsElements = document.querySelectorAll('#review-rating i');
+				        ratingInput.value = stars;
+
+				        starsElements.forEach((star, index) => {
+				            star.classList.toggle('fas', index < stars);
+				            star.classList.toggle('far', index >= stars);
+				        });
+				    }
+</script>
+	</section>
+</body>
+</html>

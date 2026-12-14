@@ -1,0 +1,13 @@
+@charset "UTF-8";
+
+.small-link {
+	font-size: 12px;
+	color: #007bff;
+	text-decoration: none;
+	display: inline-block;
+	margin-top: 5px;
+}
+
+.small-link:hover {
+	text-decoration: underline;
+}

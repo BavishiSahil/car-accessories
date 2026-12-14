@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Details - ORD-12345</title>
+<!-- Bootstrap 5 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style></style>
+</head>
+<body>
+	<section>
+		<div class="container">
+			<h1 class="mb-4">
+				Order Details - <span th:text="'ORD-' + ${order.orderId}"></span>
+			</h1>
+
+			<div class="row g-4 mb-4">
+				<div class="col-md-6">
+					<div class="card h-100">
+						<div class="card-header">
+							<h5 class="card-title mb-0">Order Summary</h5>
+						</div>
+						<div class="card-body">
+							<div class="d-flex justify-content-between mb-2">
+								<span class="fw-bold">Order Number:</span> <span
+									th:text="'ORD-' + ${order.orderId}"></span>
+							</div>
+							<div class="d-flex justify-content-between mb-2">
+								<span class="fw-bold">Order Date:</span> <span
+									th:text="${#temporals.format(order.dateTime, 'dd-MM-yyyy HH:mm:ss')}"></span>
+
+							</div>
+							<!-- 							<div class="d-flex justify-content-between"> -->
+							<!-- 								<span class="fw-bold">Status:</span> <span -->
+							<!-- 									th:text="${order.deliveryStatus}" class="badge bg-success"></span> -->
+							<!-- 							</div> -->
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<div class="card h-100">
+						<div class="card-header">
+							<h5 class="card-title mb-0">Customer Information</h5>
+						</div>
+						<div class="card-body">
+							<div class="mb-2">
+								<span class="fw-bold">Name : </span><span
+									th:text="${user.uName}"></span>
+								<!-- Replace with dynamic data if needed -->
+							</div>
+							<div class="mb-2">
+								<span class="fw-bold">Email : </span><span
+									th:text="${user.uEmail}"></span>
+								<!-- Replace with dynamic data if needed -->
+							</div>
+							<div>
+								<span class="fw-bold">Phone : </span><span
+									th:text="${user.uContactNumber}"></span>
+								<!-- Replace with dynamic data if needed -->
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<div class="card h-100">
+						<div class="card-header">
+							<h5 class="card-title mb-0">Shipping Address</h5>
+						</div>
+						<div class="card-body">
+							<div th:text="${user.uAddress}">123 Main St</div>
+							<!-- Replace with dynamic data if needed -->
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<div class="card h-100">
+						<div class="card-header">
+							<h5 class="card-title mb-0">Order Totals</h5>
+						</div>
+						<div class="card-body">
+							<!-- Subtotal Calculation -->
+							<div class="d-flex justify-content-between mb-2">
+								<span>Subtotal:</span> <span
+									th:text="'₹ '+${order.subTotalPrice}"></span>
+							</div>
+
+							<!-- Tax Calculation -->
+							<div class="d-flex justify-content-between mb-2">
+								<span>Tax (5%):</span> <span th:text="'₹ '+${order.taxAmount}"></span>
+							</div>
+
+							<!-- Shipping Charge: Added if Subtotal < 100 -->
+							<div class="d-flex justify-content-between mb-2"
+								th:if="${(order.subTotalPrice / 1.05) < 1000}">
+								<span>Shipping:</span> <span
+									th:text="'₹ '+${order.shippingCharge}"></span>
+							</div>
+
+							<hr>
+
+							<!-- Total Price Calculation (Including Shipping If Applied) -->
+							<div class="d-flex justify-content-between fw-bold">
+								<span>Total:</span> <span
+									th:text="'₹ '+${order.totalPriceWithTaxAndShipping}"></span>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="card mb-4">
+				<div class="card-header">
+					<h5 class="card-title mb-0">Ordered Items</h5>
+				</div>
+				<div class="card-body">
+					<div class="table-responsive">
+						<table class="table table-striped">
+							<thead>
+								<tr>
+									<th>Product</th>
+									<th>Quantity</th>
+									<th>Price</th>
+									<th>Status</th>
+									<th>Total</th>
+								</tr>
+							</thead>
+							<tbody>
+								<!-- Iterate over order details -->
+								<tr th:each="orderDetail : ${order.orderDetails}">
+									<td th:text="${orderDetail.product.pName}"></td>
+									<td th:text="${orderDetail.quantity}"></td>
+									<td
+										th:text="'₹ '+${#numbers.formatDecimal(orderDetail.price, 1, 2)}"></td>
+									<td><span
+										th:class="'badge ' + 
+                    (${orderDetail.deliveryStatus == 'Pending' ? 'badge-warning' : 
+                    orderDetail.deliveryStatus == 'Accepted' ? 'badge-success' : 
+                    orderDetail.deliveryStatus == 'Delivered' ? 'badge-primary' : 
+                    orderDetail.deliveryStatus == 'Canceled' ? 'badge-danger' : 
+                    orderDetail.deliveryStatus == 'Order Returned' ? 'badge-info' : 'badge-secondary'})"
+										th:text="${orderDetail.deliveryStatus}"> </span> <!-- Show cancellation reason and comment if status is Canceled -->
+										<div th:if="${orderDetail.deliveryStatus == 'Canceled'}"
+											class="mt-2">
+											<small class="text-danger"> Reason: <span
+												th:text="${orderDetail.cancelOrder != null && orderDetail.cancelOrder.cancelReason != null} 
+                                    ? ${orderDetail.cancelOrder.cancelReason} : ''"></span>
+											</small> <br> <small class="text-muted"> Comment: <span
+												th:text="${orderDetail.cancelOrder != null && orderDetail.cancelOrder.cancelComment != null} 
+                                    ? ${orderDetail.cancelOrder.cancelComment} : ''"></span>
+											</small>
+										</div></td>
+
+									<td
+										th:text="'₹ '+${#numbers.formatDecimal(orderDetail.price * orderDetail.quantity, 1, 2)}"></td>
+								</tr>
+							</tbody>
+						</table>
+
+					</div>
+				</div>
+			</div>
+
+			<!-- Additional content like Timeline -->
+
+
+			<!-- Back Button -->
+			<div class="mt-0 text-end">
+				<a th:href="@{/admin/showorders}" class="btn btn-secondary">Back
+					to Orders</a>
+			</div>
+		</div>
+
+		<!-- Bootstrap 5 JS Bundle with Popper -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+		<script>
+			// Initialize Lucide icons
+			lucide.createIcons();
+		</script>
+	</section>
+</body>
+</html>

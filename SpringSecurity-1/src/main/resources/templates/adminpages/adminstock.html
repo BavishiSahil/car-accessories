@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Stock</title>
+<style>
+</style>
+</head>
+<body>
+	<section>
+		<div class="manage-stock-container">
+			<div class="manage-stock-header">
+				<h1>Manage Stock</h1>
+				<p>Add, update, or remove stock items with ease.</p>
+			</div>
+
+
+
+
+			<!-- 			<div class="add-stock-section"> -->
+			<!-- 				<h2>Add Stock</h2> -->
+			<!-- 				<form class="add-stock-form" method="POST" -->
+			<!-- 					th:action="@{/admin/savestock}"> -->
+			<!-- 					<div class="add-stock-form-group"> -->
+			<!-- 						<label for="product-name">Product Name</label> <select -->
+			<!-- 							id="product-name" name="productId" required> -->
+			<!-- 							<option value="">Select Product</option> -->
+			<!-- 							<option th:each="product : ${products}" th:value="${product.pId}" -->
+			<!-- 								th:text="${product.pName}"></option> -->
+			<!-- 						</select> -->
+			<!-- 					</div> -->
+
+			<!-- 									<div class="add-stock-form-group"> -->
+			<!-- 										<label for="product-category">Category</label> <select -->
+			<!-- 											id="product-category" name="productCategory" required> -->
+			<!-- 											<option value="">Select Category</option> -->
+			<!-- 											<option th:each="category : ${categories}" -->
+			<!-- 												th:value="${category.pCatId}" th:text="${category.pCatDesc}"> -->
+			<!-- 												Electronics</option> -->
+			<!-- 										</select> -->
+			<!-- 									</div> -->
+
+			<!-- 					<div class="add-stock-form-group"> -->
+			<!-- 						<label for="product-quantity">Quantity</label> <input -->
+			<!-- 							type="number" id="product-quantity" name="productQuantity" -->
+			<!-- 							min="1" placeholder="Enter quantity" required> -->
+			<!-- 					</div> -->
+
+			<!-- 					<div class="add-stock-form-group"> -->
+			<!-- 						<label for="product-price">Price (in USD)</label> <input -->
+			<!-- 							type="number" id="product-price" name="productPrice" min="0.01" -->
+			<!-- 							step="0.01" placeholder="Enter price" required> -->
+			<!-- 					</div> -->
+
+			<!-- 					<div class="form-buttons"> -->
+			<!-- 						<button type="submit" class="btn btn-primary">Save</button> -->
+			<!-- 						<button type="reset" class="btn btn-secondary">Reset</button> -->
+			<!-- 					</div> -->
+			<!-- 				</form> -->
+			<!-- 			</div> -->
+		</div>
+
+
+		<div class="manage-stock-container">
+			<div class="stock-list-section">
+				<h2>Stock List</h2>
+
+				<!-- No Products Alert -->
+				<div th:if="${products == null or #lists.isEmpty(products)}"
+					class="alert alert-danger text-center" role="alert">No
+					Product available in stock at the moment.</div>
+				<div>
+
+					<table class="table table-bordered">
+						<thead class="thead-dark">
+							<tr>
+								<th>No.</th>
+								<th>Product Name</th>
+								<th>Category</th>
+								<th>Quantity</th>
+								<th>Price (₹)</th>
+								<!-- 						<th>Actions</th> -->
+							</tr>
+						</thead>
+
+						<tbody>
+
+
+
+
+							<!-- Iterate through product list -->
+							<tr th:each="product, iterStat : ${products}">
+								<td th:text="${iterStat.index + 1}">1</td>
+								<td th:text="${product.pName}">Sample Product</td>
+								<td th:text="${product.pCategory.pCatDesc}">Electronics</td>
+
+								<!-- Iterate through product's stock list and display quantity and price -->
+								<td>
+									<ul>
+										<!-- 									<li th:each="stock : ${product.pStock}"><span -->
+										<!-- 										th:text="${stock.psQty}"></span> (Qty)</li> -->
+										<li><span th:text="${product.totalQty}"></span> (Qty)</li>
+										<small><a
+											th:href="@{'/admin/adminmanagestock/' + ${product.pId}}">View
+												Stock</a></small>
+									</ul>
+
+								</td>
+								<td>
+									<ul>
+										<!-- 								<li th:text="${product.psPrice}"></li> -->
+										<li th:each="stock : ${product.pStock}"><span
+											th:text="'₹ ' + ${stock.psPrice}"></span></li>
+									</ul>
+								</td>
+
+
+								<!-- 							<td> -->
+								<!-- 								<div -->
+								<!-- 									class="d-flex flex-row justify-content-center align-items-center" -->
+								<!-- 									style="gap: 15px;"> -->
+
+
+								<!-- 										<button class="btn btn-success rounded-circle d-flex justify-content-center align-items-center" -->
+								<!-- 											style="width: 45px; height: 45px;" title="Update Stock" -->
+								<!-- 											th:onclick="|window.location.href='/admin/editstock/' + ${product.pStock[0].psId}|"> -->
+								<!-- 											<i class="fas fa-edit ml-1"></i> -->
+								<!-- 										</button> -->
+								<!-- 										<button class="btn btn-danger d-flex rounded-circle justify-content-center align-items-center" -->
+								<!-- 											style="width: 45px; height: 45px;" title="Delete Stock" -->
+								<!-- 											th:onclick="|window.location.href='/admin/deletestock/' + ${product.pStock[0].psId}|"> -->
+								<!-- 											<i class="fas fa-trash ml-1"></i> -->
+								<!-- 										</button> -->
+
+								<!-- 								</div> -->
+								<!-- 							</td> -->
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+		
+		
+		
+		
+	</section>
+</body>
+</html>

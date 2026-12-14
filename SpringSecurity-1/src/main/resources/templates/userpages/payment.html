@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="Base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-commerce Checkout</title>
+<!-- Bootstrap 5 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<!-- Sweet Alert 2 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+	rel="stylesheet">
+</head>
+<body class="bg-light">
+	<section>
+
+
+		<main class="container my-5">
+			<div class="row justify-content-center">
+				<div class="col-md-8 col-lg-6">
+					<div class="card shadow">
+						<div class="card-body">
+							<h2 class="card-title text-center mb-4">Payment Details</h2>
+							<p class="text-center text-muted mb-4">Complete your purchase
+								securely</p>
+							<form id="paymentForm" th:action="@{/user/placeorder}" method="POST">
+								<div class="mb-3">
+									<label for="cardNumber" class="form-label">Card Number</label>
+									<input type="text" class="form-control" id="cardNumber"
+										placeholder="1234 5678 9012 3456" required>
+								</div>
+								<div class="row mb-3">
+									<div class="col-md-6">
+										<label for="expiryDate" class="form-label">Expiry Date</label>
+										<input type="text" class="form-control" id="expiryDate"
+											placeholder="MM/YY" required>
+									</div>
+									<div class="col-md-6">
+										<label for="cvv" class="form-label">CVV</label> <input
+											type="text" class="form-control" id="cvv" placeholder="123"
+											required>
+									</div>
+								</div>
+								<div class="mb-3">
+									<label for="cardName" class="form-label">Name on Card</label> <input
+										type="text" class="form-control" id="cardName"
+										placeholder="John Doe" required>
+								</div>
+								<div class="mb-4">
+									<label for="amount" class="form-label">Amount</label> <input
+										type="number" th:value="${tAmount}" class="form-control" id="amount" value="100"
+										readonly required>
+								</div>
+
+								<input type="hidden" id="userId" name="userId" value="1" /> 
+
+								<div class="d-grid">
+									<button type="submit" class="btn btn-primary btn-lg">Pay
+										Now</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<!-- Bootstrap 5 JS Bundle with Popper -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+		<!-- Sweet Alert 2 JS -->
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+		<script>
+        function generatePaymentId() {
+        	 return  Math.floor(Math.random() * 90000000 + 10000000);
+        }
+
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const amount = document.getElementById('amount').value;
+            
+			
+            var userId = document.getElementById('userId').value;
+            var paymentId = generatePaymentId();
+            
+            
+            Swal.fire({
+                title: 'Confirm Payment',
+                text: `Are you sure you want to pay $${amount}?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, pay now!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Simulate payment processing
+                    
+                   
+                    
+                    Swal.fire({
+                        title: 'Processing Payment',
+                        text: 'Please wait...',
+                        icon: 'info',
+                        allowOutsideClick: false,
+                        showConfirmButton: false,
+                        willOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    // Simulate a delay for payment processing (3 seconds)
+                    setTimeout(() => {
+                       
+                        Swal.fire({
+                            title: 'Payment Successful!',
+                            text: `Your payment has been processed. Payment ID: ${paymentId}`,
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Show Order Confirmed alert
+                               
+                                Swal.fire({
+                                    title: 'Order Confirmed!',
+                                    text: 'Thank you for your purchase.',
+                                    icon: 'success',
+                                	allowOutsideClick: false,
+                                    confirmButtonText: 'View Order Details'
+                                    
+                                }).then((result) => {
+//                                     if (result.isConfirmed) {
+                                        // Here you can redirect to an order details page or perform any other action
+                                        console.log('Redirect to order details page');
+                                        // For example: window.location.href = `/order-details/${paymentId}`;
+//                                         window.location.href = `/user/showorder/${paymentId}`;
+                                    	window.location.href = `/user/placeorder/${userId}/${paymentId}`;
+//                                     }
+                                });
+                            }
+                        });
+                    }, 3000); // 3 seconds delay
+                }
+            });
+        });
+    </script>
+	</section>
+</body>
+</html>

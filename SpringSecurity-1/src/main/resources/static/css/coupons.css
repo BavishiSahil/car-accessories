@@ -1,0 +1,24 @@
+@charset "UTF-8";
+
+
+.action-btn {
+    font-size: 14px; /* Smaller font size */
+    padding: 4px; /* Less padding */
+    border-radius: 3px; /* Adjust border radius if needed */
+}
+
+.table th, .table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.modal-header {
+    background-color: #5a6268;
+    color: #fff;
+}
+
+.modal-footer .btn {
+    width: 100px;
+}
+
+

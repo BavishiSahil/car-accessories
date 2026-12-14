@@ -1,0 +1,242 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+
+/* Container */
+.container {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center;    /* Center vertically */
+  height: 100vh; /* Full height of the viewport */
+  width: 100vw;  /* Full width of the viewport */
+  margin: 0;     /* Remove any default margin */
+  background-color: #fff;
+}
+
+
+/* Sidebar Section */
+.sidebar {
+  width: 30% !important; /* Initial width of the sidebar */
+  background-color: #fff;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
+  height: 100vh;
+  position: relative;
+  transition: transform 0.3s ease; /* Transition effect for open/close */
+  margin-left: 10px; /* Left margin for sidebar */
+}
+
+.sidebar.closed {
+  transform: translateX(-250px); /* Moves sidebar out of the view to the left */
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+  position: absolute;
+  top: 20px;
+  left: 250px; /* Position next to sidebar */
+  background-color: #0077b6;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+  transition: left 0.3s ease; /* Smooth transition when sidebar closes */
+}
+
+.sidebar.closed ~ .sidebar-toggle {
+  left: 0; /* Moves toggle button to the left when sidebar is closed */
+}
+
+/* Profile Section */
+.profile-section {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.profile-pic {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  color: #0077b6;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  margin-top: 10px;
+}
+
+.sidebar-nav ul {
+  padding: 0;
+  list-style-type: none;
+}
+
+.sidebar-nav ul li {
+  margin: 10px 0;
+}
+
+.sidebar-nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 1rem;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+
+.sidebar-nav ul li a:hover,
+.sidebar-nav ul li a.active {
+  background-color: #0077b6;
+  color: white;
+  font-weight: bold;
+}
+
+/* Dropdown Menu */
+.sidebar-nav ul ul {
+  display: none;
+  margin-top: 10px;
+  margin-left: 20px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+}
+
+.sidebar-nav ul li:hover > ul {
+  display: block;
+}
+
+.sidebar-nav ul ul li a {
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+/* Logout Section */
+.logout {
+  margin-top: auto;
+  width: 100%;
+}
+
+.logout {
+    position: absolute;
+    bottom: 20px; /* Set distance from the bottom */
+    left: 50%; /* Center the button horizontally */
+    transform: translateX(-50%); /* Adjust centering */
+    width: 80%; /* Adjust the width to make it more spacious */
+}
+
+/* Main Content Section */
+.main-content {
+    width: 100% !important; /* Increased width */
+    margin: 0 auto !important; /* This centers the content horizontally */
+    padding: 20px; /* Adjust padding as needed */
+    overflow-y: auto;
+    height: 100vh; /* Ensures the content takes the full viewport height */
+    transition: margin-left 0.3s ease;
+}
+
+/* Optional: For larger screens, you can further adjust the width */
+@media (min-width: 1200px) {
+    .main-content {
+        width: 95%; /* Make the content wider for larger screens */
+    }
+}
+
+
+
+
+.sidebar.closed ~ .main-content {
+  margin-left: 10px; /* Maintain left margin when sidebar is closed */
+}
+
+.main-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-content a {
+  font-size: 0.9rem;
+  color: #0077b6;
+  text-decoration: none;
+}
+
+.main-content a:hover {
+  text-decoration: underline;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 25px;
+}
+
+/* Inputs */
+.form-group input,
+.form-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+/* Select Dropdown */
+.form-select {
+  appearance: none;
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcElEQVR42mP8//8/AwFIAgAxAYH6lNC2YAAAAABJRU5ErkJggg==');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.form-select:focus {
+  border-color: #0077b6;
+  outline: none;
+}
+
+/* Labels */
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* FAQ Section */
+.faqs {
+  margin-top: 40px;
+}
+
+.faq {
+  margin-bottom: 20px;
+}
+
+.faq h4 {
+  font-size: 1.2rem;
+  color: #0077b6;
+}
+
+.faq p {
+  margin-left: 15px;
+  color: #666;
+}

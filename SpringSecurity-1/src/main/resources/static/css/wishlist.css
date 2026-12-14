@@ -1,0 +1,79 @@
+.rounded-circle {
+	height: 42px;
+	width: 42px;
+}
+
+.card {
+	height: 100%;
+	transition: box-shadow 0.3s ease-in-out;
+	width: 279px;
+}
+
+.card:hover {
+	box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+	height: 200px;
+	object-fit: cover;
+}
+
+.wishlist-btn {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	background-color: white;
+	border: none;
+	border-radius: 50%;
+	width: 2rem;
+	height: 2rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+	transition: background-color 0.2s ease-in-out;
+}
+
+.wishlist-btn:hover {
+	background-color: #f8f9fa;
+}
+
+.wishlist-btn i {
+	color: #6c757d;
+	transition: color 0.2s ease-in-out;
+}
+
+.wishlist-btn.active i {
+	color: #dc3545;
+}
+
+.product-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+}
+
+#alertBox {
+	padding: 15px;
+	margin-bottom: 20px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+}
+
+.alert-danger {
+	background-color: #f8d7da;
+	color: #721c24;
+	border-color: #f5c6cb;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.row {
+	margin-right: 0;
+	margin-left: 0;
+}
+
+.mb-5 {
+	margin-bottom: 3rem;
+}

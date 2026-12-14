@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Stock</title>
+<style>
+.error {
+	color: red;
+	font-size: 14px;
+}
+</style>
+</head>
+<body>
+	<section>
+		<div class="manage-stock-container">
+			<div class="manage-stock-header">
+				<h1>Manage Stock</h1>
+				<p>Add, update, or remove stock items with ease.</p>
+			</div>
+
+			<div class="add-stock-section">
+				<h2>Add Stock</h2>
+				<form id="add-stock-form" class="add-stock-form" method="POST"
+					th:action="@{/admin/savestock}" novalidate>
+					<!-- Product Name -->
+					<div class="add-stock-form-group">
+						<label for="product-name">Product Name</label> <select
+							id="product-name" name="productId" required>
+							<option value="">Select Product</option>
+							<option th:value="${selectedproduct.get().pId}"
+								th:text="${selectedproduct.get().pName}"></option>
+						</select> <small class="form-text-invalid" id="product-name-error"></small>
+					</div>
+
+					<!-- Product Quantity -->
+					<div class="add-stock-form-group">
+						<label for="product-quantity">Quantity</label> <input
+							type="number" id="product-quantity" name="productQuantity"
+							min="1"  placeholder="Enter quantity" required
+							title="Quantity must be 1."> <small
+							class="form-text-invalid" id="product-quantity-error"></small>
+					</div>
+
+					<!-- Product Price -->
+					<div class="add-stock-form-group">
+						<label for="product-price">Price (₹)</label> <input
+							type="number" id="product-price" name="productPrice" min="0.01"
+							step="0.01" placeholder="Enter price" required
+							title="Price must be at least 0.01."> <small
+							class="form-text-invalid" id="product-price-error"></small>
+					</div>
+
+					<!-- Form Buttons -->
+					<div class="form-buttons">
+						<button type="submit" class="btn btn-primary">Save</button>
+						<button type="reset" class="btn btn-secondary">Reset</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="manage-stock-container">
+			<div class="stock-list-section">
+				<h2>Stock List</h2>
+
+				<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+				<table class="table table-bordered">
+					<thead class="thead-dark">
+						<tr>
+							<th>No.</th>
+							<th>Product Name</th>
+							<th>Category</th>
+							<th>Quantity</th>
+							<th>Price (₹)</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr th:if="${#lists.isEmpty(products)}">
+							<td colspan="6" class="empty-row">No Product Available...</td>
+						</tr>
+
+						<tr th:each="product, iterStat : ${products}">
+							<td th:text="${iterStat.index + 1}">1</td>
+							<td th:text="${product.product.pName}">Sample Product</td>
+							<td th:text="${product.product.pCategory.pCatDesc}">Electronics</td>
+							<td><span th:text="${product.psQty}"></span></td>
+							<td><span th:text="'₹ ' + ${product.psPrice}"></span></td>
+							<td>
+								<div
+									class="d-flex flex-row justify-content-center align-items-center"
+									style="gap: 15px;">
+									<button class="btn btn-success rounded-circle"
+										style="width: 45px; height: 45px;" title="Update Stock"
+										th:onclick="|window.location.href='/admin/editstock/' + ${product.psId}|">
+										<i class="fas fa-edit "></i>
+									</button>
+									<button class="btn btn-danger rounded-circle"
+										style="width: 45px; height: 45px;" title="Delete Stock"
+										th:onclick="|window.location.href='/admin/deletestock/' + ${product.psId}|">
+										<i class="fas fa-trash "></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<!-- Back Button -->
+		<div class="mt-0 text-end">
+			<a th:href="@{/admin/managestock}" class="btn btn-secondary">Back
+				to Stock List</a>
+		</div>
+		<script>
+		// Ensure submit button is properly referenced
+		document.addEventListener("DOMContentLoaded", function () {
+		    const submitButton = document.querySelector("button[type='submit']");
+		    submitButton.setAttribute("id", "submit-button");
+		});
+		
+		
+		
+		document.addEventListener("DOMContentLoaded", function () {
+		    const form = document.getElementById("add-stock-form");
+		    const productNameField = document.getElementById("product-name");
+		    const productQuantityField = document.getElementById("product-quantity");
+		    const productPriceField = document.getElementById("product-price");
+		    const submitButton = document.getElementById("submit-button");
+		    
+		    const productNameError = document.getElementById("product-name-error");
+		    const productQuantityError = document.getElementById("product-quantity-error");
+		    const productPriceError = document.getElementById("product-price-error");
+		    
+		    // Regular expressions for validation
+		    const quantityPattern = /^[1-9]\d*$/; // Only positive whole numbers
+		    const pricePattern = /^\d+(\.\d{1,2})?$/; // Decimal or integer numbers
+
+		    // Real-time validation for Quantity
+		    productQuantityField.addEventListener("input", function () {
+		        validateQuantity();
+		        validateForm();
+		    });
+
+		    // Real-time validation for Price
+		    productPriceField.addEventListener("input", function () {
+		        validatePrice();
+		        validateForm();
+		    });
+
+		    // Form submission validation
+		    form.addEventListener("submit", function (event) {
+		        if (!validateForm()) {
+		            event.preventDefault();
+		        } else {
+		            // Ensure the formatted decimal value is passed to the database
+		            if (!isNaN(productPriceField.value) && Number.isInteger(Number(productPriceField.value))) {
+		                productPriceField.value = parseFloat(productPriceField.value).toFixed(2);
+		            }
+		        }
+		    });
+
+		    function validateQuantity() {
+		        let quantityValue = productQuantityField.value;
+		        if (quantityValue.includes(".") || quantityValue.includes(".0")) {
+		            productQuantityError.innerText = "Quantity must be a whole number without decimals.";
+		            return false;
+		        } else if (!quantityPattern.test(quantityValue)) {
+		            productQuantityError.innerText = "Quantity must be a whole number and minimum 1.";
+		            return false;
+		        } else {
+		            productQuantityError.innerText = "";
+		            return true;
+		        }
+		    }
+
+		    function validatePrice() {
+		        let priceValue = productPriceField.value;
+		        if (priceValue === "") {
+		            productPriceError.innerText = "Price cannot be empty.";
+		            return false;
+		        } else if (!isNaN(priceValue) && Number.isInteger(Number(priceValue))) {
+		            productPriceField.setAttribute("data-actual-value", parseFloat(priceValue).toFixed(2));
+		            productPriceError.innerText = "";
+		            return true;
+		        } else if (!pricePattern.test(priceValue)) {
+		            productPriceError.innerText = "Price must be a valid decimal (e.g., 10.99).";
+		            return false;
+		        } else {
+		            productPriceError.innerText = "";
+		            return true;
+		        }
+		    }
+
+		    function validateForm() {
+		        let isValid = true;
+
+		        if (!productNameField.value.trim()) {
+		            productNameError.innerText = "Please select a product.";
+		            isValid = false;
+		        } else {
+		            productNameError.innerText = "";
+		        }
+
+		        if (!validateQuantity()) {
+		            isValid = false;
+		        }
+
+		        if (!validatePrice()) {
+		            isValid = false;
+		        }
+
+		        submitButton.disabled = !isValid;
+		        return isValid;
+		    }
+		});
+
+		
+
+		</script>
+
+	</section>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="Base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+
+</head>
+<body>
+	<section>
+		<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+		<input type="text" hidden id="paymentSessionId"
+			th:value="${paymentSessionId}">
+		<!-- Checkout Start -->
+		<div class="container-fluid pt-5">
+			<div class="row px-xl-5">
+				<div class="col-lg-8">
+
+
+					<div class="mb-4">
+						<!-- Billing Address -->
+						<h4 class="font-weight-semi-bold mb-4">Billing Address</h4>
+						<div class="row">
+							<div class="col-md-6 form-group">
+								<label>Customer Name</label> <input class="form-control"
+									type="text" name="billingName" readonly
+									th:value="${user.uName}" required>
+							</div>
+							<div class="col-md-6 form-group">
+								<label>E-mail</label> <input class="form-control" type="email"
+									name="billingEmail" th:value="${user.uEmail}" readonly required>
+							</div>
+							<div class="col-md-6 form-group">
+								<label>Mobile No</label> <input class="form-control" type="text"
+									name="billingPhone" th:value="${user.uContactNumber}" readonly
+									required>
+							</div>
+							<div class="col-md-12 form-group">
+								<label>Address</label>
+								<textarea class="form-control" name="billingAddress" rows="3"
+									readonly required th:text="${user.uShippingAddress}"></textarea>
+							</div>
+
+
+							<div class="col-md-12 form-group">
+								<div class="custom-control custom-checkbox">
+									<input type="checkbox" class="custom-control-input" id="shipto"
+										name="shipToDifferent"> <label
+										class="custom-control-label" for="shipto"
+										data-toggle="collapse" data-target="#shipping-address">
+										Ship to different address </label>
+								</div>
+							</div>
+						</div>
+
+						<!-- Shipping Address (Hidden by Default) -->
+						<div class="collapse mb-4" id="shipping-address">
+							<h4 class="font-weight-semi-bold mb-4">Shipping Address</h4>
+							<div class="row">
+								<form th:action="@{/user/updateaddress}" method="GET">
+									<div class="col-md-6 form-group">
+										<label>Customer Name</label> <input class="form-control"
+											type="text" th:value="${user.uName}" readonly
+											name="shippingName" id="shippingName">
+									</div>
+									<div class="col-md-6 form-group">
+										<label>E-mail</label> <input class="form-control" readonly
+											th:value="${user.uEmail}" type="email" name="shippingEmail"
+											id="shippingEmail">
+									</div>
+									<div class="col-md-6 form-group">
+										<label>Mobile No</label> <input readonly class="form-control"
+											type="text" th:value="${user.uContactNumber}"
+											name="shippingPhone" id="shippingPhone">
+									</div>
+									<div class="col-md-12 form-group">
+										<label>Shipping Address</label>
+										<textarea class="form-control" name="uShippingAddress"
+											rows="3" id="shippingAddress" required></textarea>
+									</div>
+									<!-- Update Button -->
+									<div class="col-md-12 form-group text-right">
+										<button type="submit" class="btn btn-primary"
+											placeorder="Enter Full Address..." id="updateShippingBtn">Update
+											Shipping Address</button>
+									</div>
+								</form>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+				<div class="col-lg-4">
+					<div class="card border-secondary mb-5">
+						<div class="card-header bg-secondary border-0">
+							<h4 class="font-weight-semi-bold m-0">Order Total</h4>
+						</div>
+						<div class="card-body">
+							<h5 class="font-weight-medium mb-3">Products</h5>
+							<div class="d-flex justify-content-between"
+								th:each="cartItem : ${cartItems}">
+								<a
+									th:href="@{'/user/userproductdetails/' + ${cartItem.product.pId}}"
+									style="color: blue;" th:text="${cartItem.product.pName}">Colorful
+									Stylish Shirt 1</a>
+								<p th:text="${cartItem.cQty}+' (Qty)'"></p>
+								<p th:text="${cartItem.product.pStock[0].psPrice}+' (Price)'"></p>
+								<p
+									th:text="${cartItem.cQty * cartItem.product.pStock[0].psPrice}"
+									style="color: red;">$150</p>
+							</div>
+
+							<hr class="mt-0">
+							<div class="d-flex justify-content-between mb-1 pt-1">
+								<h6 class="font-weight-medium">Subtotal</h6>
+								<h6 class="font-weight-medium"
+									th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">$150</h6>
+							</div>
+							<div class="d-flex justify-content-between mb-1 pt-1">
+								<h6 class="font-weight-medium">Shipping</h6>
+								<h6 class="font-weight-medium"
+									th:text="${shippingCost == 0 ? 'Free' :  + shippingCost}">
+								</h6>
+							</div>
+							<div class="d-flex justify-content-between mb-1 pt-1">
+								<h6 class="font-weight-medium">Tax(5%)</h6>
+								<h6 class="font-weight-medium" th:text="${tax}">$10</h6>
+							</div>
+							<div class="d-flex justify-content-between">
+								<h6 class="font-weight-medium">Discount</h6>
+								<h6 class="font-weight-medium"
+									th:text="${checkoutDiscountedAmount != null ? checkoutDiscountedAmount : 0.0}">$10</h6>
+							</div>
+						</div>
+						<div class="card-footer border-secondary bg-transparent">
+							<div class="d-flex justify-content-between mt-2">
+								<h5 class="font-weight-bold">Total</h5>
+								<h5 class="font-weight-bold"
+									th:text="${#numbers.formatDecimal(total-checkoutDiscountedAmount, 1, 2) }">$160.00</h5>
+							</div>
+						</div>
+
+						<div class="card-footer border-secondary bg-transparent">
+
+							<form>
+								<div th:each="cartItem : ${cartItems}">
+									<input type="hidden" name="userId" th:value="${userId}" /> <input
+										type="hidden" name="paymentId" value="12345" />
+
+
+									<div hidden>
+										<label>Product ID:</label> <input type="text"
+											th:value="${cartItem.product.pId}" name="productIds" /><br>
+										<label>Quantity:</label> <input type="text"
+											th:value="${cartItem.cQty}" name="quantities" />
+									</div>
+
+
+								</div>
+								<input type="number" hidden name="totalAmount"
+									th:value="${total}" />
+								<button type="button"
+									class="btn btn-lg btn-block btn-primary font-weight-bold my-3 py-3"
+									id="renderBtn">Place Order</button>
+							</form>
+
+
+						</div>
+
+
+					</div>
+					<!-- 					<div class="card border-secondary mb-5"> -->
+					<!-- 						<div class="card-header bg-secondary border-0"> -->
+					<!-- 							<h4 class="font-weight-semi-bold m-0">Payment</h4> -->
+					<!-- 						</div> -->
+					<!-- 						<div class="card-body"> -->
+					<!-- 							<div class="form-group"> -->
+					<!-- 								<div class="custom-control custom-radio"> -->
+					<!-- 									<input type="radio" class="custom-control-input" name="payment" -->
+					<!-- 										id="paypal"> <label class="custom-control-label" -->
+					<!-- 										for="paypal">Paypal</label> -->
+					<!-- 								</div> -->
+					<!-- 							</div> -->
+					<!-- 							<div class="form-group"> -->
+					<!-- 								<div class="custom-control custom-radio"> -->
+					<!-- 									<input type="radio" class="custom-control-input" name="payment" -->
+					<!-- 										id="directcheck"> <label class="custom-control-label" -->
+					<!-- 										for="directcheck">Direct Check</label> -->
+					<!-- 								</div> -->
+					<!-- 							</div> -->
+					<!-- 							<div class=""> -->
+					<!-- 								<div class="custom-control custom-radio"> -->
+					<!-- 									<input type="radio" class="custom-control-input" name="payment" -->
+					<!-- 										id="banktransfer"> <label class="custom-control-label" -->
+					<!-- 										for="banktransfer">Bank Transfer</label> -->
+					<!-- 								</div> -->
+					<!-- 							</div> -->
+					<!-- 						</div> -->
+
+					<!-- 					</div> -->
+				</div>
+			</div>
+		</div>
+		<!-- Checkout End -->
+
+		<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+
+		<script>
+		    const cashfree = Cashfree({
+		        mode: "sandbox",
+		    });
+		    document.getElementById("renderBtn").addEventListener("click", () => {
+		        let checkoutOptions = {
+		            paymentSessionId: document.getElementById("paymentSessionId").value,
+		            redirectTarget: "_self",
+		        };
+		        cashfree.checkout(checkoutOptions);
+		    });
+    	</script>
+
+	</section>
+</body>
+</html>

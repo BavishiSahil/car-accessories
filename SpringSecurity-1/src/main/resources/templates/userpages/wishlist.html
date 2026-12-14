@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="Base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist</title>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+<body>
+	<section>
+		<!-- Wishlist Products Start -->
+		<!-- Shop Product Start -->
+		<div class="d-flex justify-content-center align-item-center">
+
+			<!-- Display error message from model attribute -->
+			<div class="row justify-content-center mb-5">
+				<div class="col-md-6">
+					<!-- Alert Box -->
+					<div id="alertBox" th:if="${errorMsg}"
+						class="alert alert-danger text-center" role="alert">
+						<p th:text="${errorMsg}"></p>
+					</div>
+				</div>
+			</div>
+
+
+
+			<!-- Display error message from model attribute -->
+			<div class="row justify-content-center mb-5">
+				<div class="col-md-6">
+					<!-- Alert Box -->
+					<div id="alertBox" th:if="${successMsg}"
+						class="alert alert-success text-center" role="alert">
+						<p th:text="${successMsg}"></p>
+					</div>
+				</div>
+			</div>
+
+
+
+			<!-- If there are no products -->
+			<div class="col-12 text-center"
+				th:if="${#lists.isEmpty(userwishlists)}">
+				<h3 class="text-muted mt-5">No products available at the
+					moment.</h3>
+				<p>Check back later for amazing products!</p>
+			</div>
+
+			<div class="product-grid" id="productList" style="width: 80%;">
+				<div class="col" th:each="wishlistproduct : ${userwishlists}">
+					<div class="card h-100 position-relative">
+						<!-- Product Image -->
+						<div class="d-flex justify-content-center align-items-center">
+							<img
+								th:src="${wishlistproduct.product.pImage[0]?.iPath ?: '/images/default-product.jpg'}"
+								th:alt="${wishlistproduct.product.pImage[0]?.iName ?: 'Product Image'}"
+								class="card-img-top" style="height: 250px; object-fit: contain;">
+						</div>
+
+						<!-- Product Details -->
+						<div class="card-body d-flex flex-column">
+							<h5 class="card-title" th:text="${wishlistproduct.product.pName}">Product
+								Name</h5>
+							<p class="card-text mb-4"
+								th:text="'₹' + (${wishlistproduct.product.pStock != null and !#lists.isEmpty(wishlistproduct.product.pStock) ? wishlistproduct.product.pStock[0].psPrice : 'Out of stock'})">₹4000</p>
+
+							<div class="mt-auto d-flex gap-2">
+								<!-- View Product Details -->
+								<a class="btn btn-outline-dark flex-grow-1"
+									th:href="@{'/user/userproductdetails/' + ${wishlistproduct.product.pId}}"
+									title="Show Product Details"> <i class="fas fa-eye me-2"></i>View
+								</a>
+
+								<!-- Remove Product Button -->
+								<a th:href="@{'/user/removewishlist/' + ${wishlistproduct.wId}}"
+									title="Remove Product" class="btn btn-outline-dark flex-grow-1">
+									<i class="fas fa-trash me-2"></i>
+								</a>
+							</div>
+
+							<div class="mt-1 d-flex gap-2">
+								<!-- Add to Cart Form -->
+								<form th:action="@{/user/add}" method="POST"
+									class="d-inline-flex w-100">
+									<input type="hidden" th:value="${wishlistproduct.product.pId}"
+										name="productId"> <input type="hidden" th:value="1"
+										name="userId"> <input type="hidden" name="quantity"
+										value="1" min="1">
+
+									<!-- Disable button if stock is null or empty -->
+									<button class="btn btn-dark flex-grow-1" type="submit"
+										th:disabled="${wishlistproduct.product.pStock == null or #lists.isEmpty(wishlistproduct.product.pStock) or wishlistproduct.product.pStock[0].psQty == null or wishlistproduct.product.pStock[0].psQty == 0}">
+										<i class="fas fa-cart-plus me-2"></i>Add to Cart
+									</button>
+
+								</form>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Wishlist Products End -->
+
+
+
+
+		<script>
+			//Function for viewing product details
+			function viewProductDetails() {
+				alert("Redirecting to product details page...");
+				// Redirect to product details page or show details
+			}
+
+			// Function for adding a product to the cart
+			function addToCart() {
+				alert("Product added to cart!");
+				// Logic for adding product to cart
+			}
+
+			// Function for removing a product
+			function removeProduct() {
+				if (confirm("Are you sure you want to remove this product?")) {
+					alert("Product removed!");
+					// Logic for removing product from list or cart
+				}
+			}
+		</script>
+
+
+	</section>
+</body>
+</html>

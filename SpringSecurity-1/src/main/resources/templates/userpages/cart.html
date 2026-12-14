@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="Base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+</head>
+<body>
+	<section>
+		<!-- Cashfree -->
+		<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+
+
+
+
+
+
+
+		<!-- Cart Items -->
+		<!-- Cart Start -->
+		<div class="container-fluid pt-5">
+			<div class="row px-xl-5">
+				<div class="col-lg-8 table-responsive mb-5">
+					<!-- No Products Alert -->
+					<div th:if="${cartItems == null or #lists.isEmpty(cartItems)}"
+						class="alert alert-danger text-center" role="alert">No
+						Product available in cart at the moment.</div>
+					<div>
+
+
+						<!-- Display error message if exists -->
+						<div th:if="${errorMsg != null}" class="alert alert-danger">
+							<p th:text="${errorMsg}" ></p>
+						</div>
+						
+
+						<div th:each="cartItem : ${cartItems}"
+							style="display: flex; flex-direction: column; align-items: center;">
+							<!-- Hidden Stock Limit -->
+							<input type="hidden" th:id="'stock-' + ${cartItem.cId}"
+								th:value="${(cartItem.product.pStock != null and #lists.size(cartItem.product.pStock) > 0) 
+                ? cartItem.product.totalQty : 0}">
+
+							<!-- Stock Error Message -->
+							<span th:id="'stock-error-' + ${cartItem.cId}"
+								style="color: #721c24; background: #f8d7da; padding: 6px 12px; font-size: 1em; border-radius: 5px; display: none; text-align: center; margin-top: 5px; margin-bottom: 10px; width: fit-content;">
+								"Sorry! Current price applies only to available stock. For more
+								quantity, please place a new order after completing this one." </span>
+						</div>
+
+
+
+
+						<table class="table table-bordered text-center mb-0">
+							<thead class="bg-secondary text-dark">
+								<tr>
+									<th>Image</th>
+									<th>Products</th>
+									<th>Price</th>
+									<th>Quantity</th>
+									<th>Total</th>
+									<th>Remove</th>
+								</tr>
+							</thead>
+							<tbody class="align-middle">
+								<tr th:each="cartItem : ${cartItems}">
+
+
+									<td class="align-middle"><img
+										th:if="${cartItem.product.pImage != null and cartItem.product.pImage.size() > 0}"
+										th:src="@{${cartItem.product.pImage[0].iPath}}"
+										alt="Product Image" style="width: 50px;"> <span
+										th:if="${cartItem.product.pImage == null or cartItem.product.pImage.size() == 0}">No
+											Image</span> <br> <!-- Show Product Details --> <a
+										th:href="@{'/user/userproductdetails/' + ${cartItem.product.pId}}"
+										title="Show Product Details"> <i class="fas fa-eye"></i>View
+									</a></td>
+									<td th:text="${cartItem.product.pName}">Colorful Stylish
+										Shirt</td>
+									<td><span
+										th:if="${cartItem.product.pStock != null && cartItem.product.pStock.size() > 0}"
+										th:text="${cartItem.product.pStock[0].psPrice}"> </span> <span
+										th:if="${cartItem.product.pStock == null || cartItem.product.pStock.size() == 0}">
+											No Stock </span></td>
+
+									<td>
+										<form th:action="@{/user/updatecart}" method="post">
+											<div class="input-group quantity mx-auto"
+												style="width: 100px;">
+												<div class="input-group-btn">
+													<button type="button"
+														th:onclick="'decrementInput('+${cartItem.cId}+')'"
+														class="btn btn-sm btn-primary btn-minus">
+														<i class="fa fa-minus"></i>
+													</button>
+
+												</div>
+
+
+												<input type="hidden" th:id="'userId-' + ${cartItem.cId}"
+													th:value="${userId}"> <input type="hidden"
+													th:id="'cartId-' + ${cartItem.cId}"
+													th:value="${cartItem.cId}"> <input type="text"
+													name="quantity" th:id="'quantity-' + ${cartItem.cId}"
+													th:value="${cartItem.cQty}"
+													class="form-control form-control-sm bg-secondary text-center"
+													value="1" oninput="validateQuantity(this)" required>
+
+
+												<div class="input-group-btn">
+													<button type="button"
+														th:onclick="'incrementInput('+${cartItem.cId}+')'"
+														class="btn btn-sm btn-primary btn-plus">
+														<i class="fa fa-plus"></i>
+													</button>
+
+												</div>
+											</div>
+
+										</form> <span id="error-message"
+										style="color: red; font-size: 0.9em; display: none;">Quantity
+											cannot contain a decimal point.</span>
+									</td>
+									<td><span
+										th:if="${cartItem.product.pStock != null && cartItem.product.pStock.size() > 0}"
+										th:text="${cartItem.cQty * cartItem.product.pStock[0].psPrice}">
+									</span> <span
+										th:if="${cartItem.product.pStock == null || cartItem.product.pStock.size() == 0}">
+											Not Available </span></td>
+
+
+									<td class="align-middle">
+										<form th:action="@{'/user/remove/'+ ${cartItem.cId}}"
+											method="get">
+											<input type="hidden" name="userId" th:value="${userId}">
+											<button onclick="confirmRemove()"
+												class="btn btn-sm btn-primary">
+												<i class="fa fa-times"></i>
+											</button>
+										</form>
+									</td>
+
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="col-lg-4">
+					<form class="mb-5" th:action="@{/user/coupons}">
+						<div class="input-group">
+							<!-- Coupon code input field -->
+							<input type="text" name="couponcode" class="form-control p-4"
+								placeholder="Enter Coupon Code"
+								th:value="${appliedCoupon != null ? appliedCoupon : ''}"
+								th:disabled="${appliedCoupon != null}">
+
+							<!-- Cancel link -->
+							<a th:href="@{/user/removeCoupon}"
+								class="input-group-text text-danger"
+								th:if="${appliedCoupon != null}" style="cursor: pointer;">
+								Cancel </a>
+
+							<div class="input-group-append">
+								<!-- Apply Coupon button -->
+								<button class="btn btn-primary"
+									th:disabled="${appliedCoupon != null}">Apply Coupon</button>
+							</div>
+						</div>
+					</form>
+
+
+					<div class="card border-secondary mb-5">
+						<div class="card-header bg-secondary border-0">
+							<h4 class="font-weight-semi-bold m-0">Cart Summary</h4>
+						</div>
+						<div class="card-body">
+							<div class="d-flex justify-content-between mb-3 pt-1">
+								<h6 class="font-weight-medium">Subtotal</h6>
+								<h6 class="font-weight-medium"
+									th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">$150.00</h6>
+
+							</div>
+							<div class="d-flex justify-content-between mb-3 pt-1">
+								<h6 class="font-weight-medium">Tax(5%)</h6>
+								<h6 class="font-weight-medium" th:text="${tax}">$150</h6>
+							</div>
+							<div class="d-flex justify-content-between mb-3 pt-1">
+								<h6 class="font-weight-medium">Shipping</h6>
+								<h6 class="font-weight-medium"
+									th:text="${shippingCost == 0 ? 'Free' :   shippingCost}">
+								</h6>
+							</div>
+							<div class="d-flex justify-content-between">
+								<h6 class="font-weight-medium">Discount</h6>
+								<h6 class="font-weight-medium" th:text="${discountedAmount}">$10</h6>
+							</div>
+						</div>
+						<!-- Iterate over cart items (Only product details repeat) -->
+						<div th:each="cartItem : ${cartItems}">
+							<!-- Cart item details go here -->
+						</div>
+
+						<!-- Total and Checkout Section (Appears only once) -->
+						<div class="card-footer border-secondary bg-transparent">
+							<div class="d-flex justify-content-between mt-2">
+								<h5 class="font-weight-bold">Total</h5>
+								<h5 class="font-weight-bold"
+									th:text="${#numbers.formatDecimal(total, 1, 2)}">$160.00</h5>
+							</div>
+							<form th:action="@{/user/checkout}" method="post">
+								<input type="hidden" name="userId" th:value="${userId}">
+								<button class="btn btn-block btn-primary my-3 py-3"
+									th:disabled="${cartItems == null or cartItems.isEmpty() or cartItems.?[product.pStock == null or product.pStock.isEmpty()].size() > 0}">
+									Proceed To Checkout</button>
+							</form>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Cart End -->
+
+		<script>
+		
+		function validateQuantity(inputElement) {
+	        var quantity = inputElement.value;
+	        var errorMessage = document.getElementById('error-message');
+
+	        // Check if the quantity contains a decimal point
+	        if (quantity.includes('.')) {
+	            errorMessage.style.display = "inline";  // Show error message
+	            inputElement.setCustomValidity("Quantity cannot contain a decimal point.");  // Prevent form submission
+	        } else {
+	            errorMessage.style.display = "none";  // Hide error message
+	            inputElement.setCustomValidity("");  // Allow form submission
+	        }
+	    }
+
+	    // Trigger validation on page load for existing values
+	    window.onload = function() {
+	        var quantityField = document.querySelector('[name="quantity"]');
+	        validateQuantity(quantityField);
+	    };
+		
+	    function incrementInput(inputId) {
+	        console.log('Incrementing for input:', inputId);
+
+	        const inputBox = document.getElementById('quantity-' + inputId);
+	        const stockLimit = parseInt(document.getElementById('stock-' + inputId)?.value) || 0;
+	        let currentValue = parseInt(inputBox.value) || 1;
+	        let errorMessage = document.getElementById('stock-error-' + inputId);
+
+	        if (currentValue < stockLimit) {
+	            inputBox.value = currentValue + 1;
+	            if (errorMessage) errorMessage.style.display = "none"; // ✅ Check before using
+	            updateQty(inputBox.value, inputId);
+	        } else {
+	            if (errorMessage) errorMessage.style.display = "inline"; // ✅ Check before using
+	            console.log(`Error: Stock limit exceeded for item ${inputId}`);
+	         // Hide the error message after 5 seconds
+	            setTimeout(() => {
+	                errorMessage.style.display = "none";
+	            }, 6000);
+	        }
+	    }
+
+
+
+	    function decrementInput(inputId) {
+	        const inputBox = document.getElementById('quantity-' + inputId);
+	        let currentValue = parseInt(inputBox.value) || 0; // Default to 0 if the value is not set
+	        let errorMessage = document.getElementById('stock-error-' + inputId); // Get error message element
+
+	        if (currentValue > 1) {
+	            inputBox.value = currentValue - 1;
+	            if (errorMessage) errorMessage.style.display = "none"; // ✅ Check before using
+	            updateQty(inputBox.value, inputId);
+	        }
+	    }
+
+
+
+			function confirmRemove(button) {
+				if (confirm("Are you sure you want to remove this item from the cart?")) {
+					button.closest('.cart-item').remove();
+				}
+			}
+			
+			function updateQty(currQty, inputId) {
+			    console.log(`Updating qty for cartId: ${inputId}, New Qty: ${currQty}`);
+
+			    fetch('/user/updatecart', {
+			        method: 'POST',
+			        headers: {
+			            'Content-Type': 'application/json',
+			        },
+			        credentials: "same-origin",
+			        body: JSON.stringify({
+			            userId: document.getElementById('userId-' + inputId).value,
+			            cartId: document.getElementById('cartId-' + inputId).value,
+			            quantity: currQty,
+			        }),
+			    })
+			    .then(response => response.text()) // Get text response for debugging
+			    .then(data => {
+			        console.log('Server Response:', data); // ✅ Log server response
+			        window.location.href = '/user/showcart'; // Refresh cart after update
+			    })
+			    .catch(error => console.error('Error updating quantity:', error));
+			}
+
+		</script>
+
+
+
+		<script>
+		    const cashfree = Cashfree({
+		        mode: "sandbox"
+		    });
+		</script>
+	</section>
+</body>
+</html>

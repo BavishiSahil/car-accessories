@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Home Page</title>
+
+<!-- Bootstrap CSS -->
+<link
+	th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css}"
+	rel="stylesheet">
+<!-- Font Awesome for icons -->
+<link rel="stylesheet"
+	th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css}">
+<!-- <link th:href="@{/css/adminhome.css}" rel="stylesheet"> -->
+
+
+</head>
+
+<body>
+	<section>
+
+
+		<div class="analytics-cards">
+			<div class="revenue-card">
+				<div class="revenue-card-header">
+					<h3>Total Revenue</h3>
+					<i data-feather="dollar-sign"></i>
+				</div>
+				<p class="revenue-card-value"
+					th:text="'₹' + ${#numbers.formatDecimal(totalRevenue, 1, 2)}">
+				</p>
+
+			</div>
+			<div class="revenue-card">
+				<div class="revenue-card-header">
+					<h3>Total Customers</h3>
+					<i data-feather="users"></i>
+				</div>
+				<div class="card-content">
+					<p class="revenue-card-value" th:text="${totalUsers}">+2350</p>
+					<a href="/admin/managecustomer" class="small-link">View All
+						Customers</a>
+				</div>
+			</div>
+
+			<div class="revenue-card">
+				<div class="revenue-card-header">
+					<h3>Total Orders</h3>
+					<i data-feather="shopping-cart"></i>
+				</div>
+				<div class="card-content">
+					<p class="revenue-card-value" th:text="${totalOrders}">1,234</p>
+				</div>
+			</div>
+		</div>
+
+		<h2>Dashboard Charts</h2>
+		<div class="charts-container">
+			<div class="chart-box">
+				<canvas id="salesChart"></canvas>
+			</div>
+			<div class="chart-box">
+				<canvas id="ordersChart"></canvas>
+			</div>
+			<div class="chart-box">
+				<canvas id="revenueChart"></canvas>
+			</div>
+			<div class="chart-box">
+				<canvas id="usersChart"></canvas>
+			</div>
+		</div>
+
+
+
+
+
+
+
+
+
+
+		<!-- Header -->
+		<!-- 		<header class="admin-header"> -->
+		<!-- 			<h1>Admin Dashboard</h1> -->
+		<!-- 			<p>Manage All Operations at One Place</p> -->
+		<!-- 		</header> -->
+
+		<!-- 		<!-- Admin Section -->
+		<!-- 		<div class="container admin-section"> -->
+		<!-- 			<div class="row justify-content-center"> -->
+		<!-- 				Add Product -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-plus admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Add Product</h5> -->
+		<!-- 							<a th:href="@{/admin/addproduct}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Profile -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-user admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Profile</h5> -->
+		<!-- 							<a th:href="@{/admin/manageprofile}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Stock -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-box admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Stock</h5> -->
+		<!-- 							<a th:href="@{/admin/managestock}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Product Details -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-info-circle admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Product Details</h5> -->
+		<!-- 							<a th:href="@{/admin/manageproduct}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Product Category -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-list admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Product Category</h5> -->
+		<!-- 							<a th:href="@{/admin/managecategory}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Orders -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-shopping-cart admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Orders</h5> -->
+		<!-- 							<a th:href="@{/admin/managecategory}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Discounts & Offers -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-tags admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Discounts & Offers</h5> -->
+		<!-- 							<a th:href="@{/admin/managecoupons}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Customer Details -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-users admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Customer Details</h5> -->
+		<!-- 							<a th:href="@{/admin/managecustomer}" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				            Manage Notifications -->
+		<!-- 				            <div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 				                <div class="card text-center p-4"> -->
+		<!-- 				                    <div class="card-header"> -->
+		<!-- 				                        <i class="fas fa-bell admin-icon"></i> -->
+		<!-- 				                    </div> -->
+		<!-- 				                    <div class="card-body"> -->
+		<!-- 				                        <h5 class="card-title">Manage Notifications</h5> -->
+		<!-- 				                        <a href="/admin/manage-notifications" class="btn btn-primary">Go</a> -->
+		<!-- 				                    </div> -->
+		<!-- 				                </div> -->
+		<!-- 				            </div> -->
+
+		<!-- 				Manage Payments -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-credit-card admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Payments</h5> -->
+		<!-- 							<a href="/admin/manage-payments" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Complaints -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-exclamation-circle admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Complaints</h5> -->
+		<!-- 							<a href="/admin/manage-complaints" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Generate Reports -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-chart-bar admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Generate Reports</h5> -->
+		<!-- 							<a href="/admin/generate-reports" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+
+		<!-- 				Manage Feedback & Ratings -->
+		<!-- 				<div class="col-lg-3 col-md-6 col-sm-12 mb-4"> -->
+		<!-- 					<div class="card text-center p-4"> -->
+		<!-- 						<div class="card-header"> -->
+		<!-- 							<i class="fas fa-star admin-icon"></i> -->
+		<!-- 						</div> -->
+		<!-- 						<div class="card-body"> -->
+		<!-- 							<h5 class="card-title">Manage Feedback & Ratings</h5> -->
+		<!-- 							<a href="/admin/manage-feedback-rating" class="btn btn-primary">Go</a> -->
+		<!-- 						</div> -->
+		<!-- 					</div> -->
+		<!-- 				</div> -->
+		<!-- 			</div> -->
+		<!-- 		</div> -->
+
+		<!-- Bootstrap JS and dependencies -->
+		<script
+			th:src="@{https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js}"></script>
+
+		<script>
+		document.addEventListener("DOMContentLoaded", function () {
+		    if (!window.chartInitialized) {
+		        window.chartInitialized = true;
+
+		        fetch('/admin/chartdata')
+		            .then(response => response.json())
+		            .then(data => {
+		                if (!data || typeof data !== 'object') throw new Error("Invalid data format");
+
+		                const monthColors = [
+		                    '#ff6384', // January
+		                    '#36a2eb', // February
+		                    '#ffce56', // March
+		                    '#4bc0c0', // April
+		                    '#9966ff', // May
+		                    '#ff9f40', // June
+		                    '#8d44ad', // July (Updated to avoid duplicate)
+		                    '#2ecc71', // August
+		                    '#c0392b', // September
+		                    '#f5c45f', // October
+		                    '#e67e22', // November
+		                    '#1abc9c'  // December
+		                ];
+		                
+		                const charts = [
+		                    { 
+		                        id: 'salesChart', 
+		                        type: 'bar', 
+		                        label: 'Sales', 
+		                        data: data.sales, 
+		                        color: 'rgba(54, 162, 235, 0.6)' 
+		                    },
+		                    { 
+		                        id: 'ordersChart', 
+		                        type: 'line', 
+		                        label: 'Orders', 
+		                        data: data.orders, 
+		                        color: 'rgba(255, 99, 132, 1)' 
+		                    },
+		                    { 
+		                        id: 'revenueChart', 
+		                        type: 'pie', 
+		                        label: 'Revenue(₹)', 
+		                        data: data.revenue, 
+		                        color: monthColors,  // Updated color array
+		                        labels: data.months 
+		                    },
+		                    { 
+		                        id: 'usersChart', 
+		                        type: 'doughnut', 
+		                        label: 'Users', 
+		                        data: data.users, 
+		                        color: monthColors,  // Updated color array
+		                        labels: data.months  
+		                    }
+		                ];
+
+		                charts.forEach(chart => {
+		                    new Chart(document.getElementById(chart.id), {
+		                        type: chart.type,
+		                        data: {
+		                            labels: chart.labels || data.months, 
+		                            datasets: [{
+		                                label: chart.label,
+		                                data: chart.data,
+		                                backgroundColor: chart.color,
+		                                borderWidth: 1
+		                            }]
+		                        },
+		                        options: {
+		                            responsive: true,
+		                            maintainAspectRatio: false,
+		                            plugins: {
+		                                legend: {
+		                                    display: true,
+		                                    position: 'top',
+		                                    labels: {
+		                                        color: '#333'
+		                                    }
+		                                },
+		                                title: {
+		                                    display: true,
+		                                    text: chart.label, // ✅ Set title from chart label
+		                                    font: {
+		                                        size: 18
+		                                    }
+		                                }
+		                            }
+		                        }
+		                    });
+		                });
+		            })
+		            .catch(error => console.error("Error loading chart data:", error));
+		    }
+		});
+
+</script>
+
+	</section>
+
+</body>
+
+</html>

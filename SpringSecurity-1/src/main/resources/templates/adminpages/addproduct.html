@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Product</title>
+<!-- Bootstrap CSS -->
+<link
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+	rel="stylesheet">
+<style>
+.invalid-feedback {
+	font-size: 0.9em;
+	color: red;
+	margin-top: 0.25rem;
+}
+</style>
+</head>
+<body>
+	<section>
+		<div class="container mb-5">
+			<h2>Add New Car Accessory</h2>
+			<form th:action="@{/admin/addproductdetail}" method="POST"
+				enctype="multipart/form-data" id="addProductForm" novalidate>
+				<!-- Product Name -->
+				<div class="form-group">
+					<label for="productName">Product Name</label> <input type="text"
+						class="form-control" id="productName" name="productName"
+						placeholder="Enter product name" required
+						pattern="^[a-zA-Z0-9\s\_-]+$"
+						title="Product name should only contain letters, numbers, spaces, and hyphens.">
+					<div class="invalid-feedback">Product name should only
+						contain letters, numbers, spaces, and hyphens.</div>
+				</div>
+
+				<!-- Product Description -->
+				<div class="form-group">
+					<label for="productDescription">Product Description</label>
+					<textarea class="form-control" id="productDescription"
+						name="productDescription" rows="4"
+						placeholder="Enter product description" required minlength="20"
+						title="Description should be at least 20 characters long."></textarea>
+					<div class="invalid-feedback">Description should be at least
+						20 characters long.</div>
+				</div>
+
+				<!-- Product Category -->
+				<div class="form-group">
+					<label for="productCategory">Category</label> <select
+						class="form-control" id="productCategory" name="productCategory"
+						required>
+						<option value="">Select Product</option>
+						<option th:each="category:${categories}"
+							th:value="${category.pCatId}" th:text="${category.pCatDesc}"
+							required></option>
+					</select>
+					<div class="invalid-feedback">Please select a category.</div>
+				</div>
+
+				<div class="form-group">
+					<label for="isActive">Product Status</label> <select
+						class="form-control" id="isActive" name="isActive">
+						<option value="true" th:selected="${product?.isActive == true}">Active</option>
+						<option value="false" th:selected="${product?.isActive == false}">Deactive</option>
+					</select>
+				</div>
+
+				<!-- Price and Stock -->
+				<div class="form-row">
+					<div class="form-group col-md-6">
+						<label for="productPrice">Price(₹)</label> <input type="number"
+							class="form-control" id="productPrice" name="productPrices[]"
+							placeholder="Enter price" required min="1" max="100000"
+							title="Price must be between 1 and 100,000.">
+						<div class="invalid-feedback">Price must be between 1 and
+							100,000.</div>
+					</div>
+					<div class="form-group col-md-6">
+						<label for="productStock">Stock Quantity</label> <input
+							type="number" class="form-control" id="productStock"
+							name="productStocks[]" placeholder="Enter stock quantity"
+							required min="1" max="30" title="Stock must be between 1 and 30.">
+						<div class="invalid-feedback">Stock must be between 1 and
+							30.</div>
+					</div>
+				</div>
+
+				<!-- Feature Names -->
+				<div class="form-group">
+					<label>Feature Names</label>
+					<div id="featureFields">
+						<div class="row feature-field mb-3">
+							<div class="col-md-5">
+								<input type="text" class="form-control" name="featureNames[]"
+									placeholder="Enter feature name" required
+									pattern="^[a-zA-Z0-9\s\-]+$"
+									title="Feature name should only contain letters, numbers, spaces, and hyphens.">
+								<div class="invalid-feedback">Feature name should only
+									contain letters, numbers, spaces, and hyphens.</div>
+							</div>
+							<div class="col-md-5">
+								<input type="text" class="form-control"
+									name="featureDescriptions[]"
+									placeholder="Enter feature description" required minlength="5"
+									title="Feature description must be at least 5 characters long.">
+								<div class="invalid-feedback">Feature description must be
+									at least 5 characters long.</div>
+							</div>
+						</div>
+					</div>
+					<button type="button" class="btn btn-success" id="addFeatureBtn">Add
+						More Features</button>
+				</div>
+
+				<!-- Product Image -->
+				<div class="form-group">
+					<label for="productImage">Product Image</label> <input type="file"
+						id="productImage" name="productImage" class="form-control"
+						required multiple accept="image/png, image/jpeg, image/jpg"
+						title="Please select a valid image file (.jpg, .jpeg, .png).">
+					<div class="invalid-feedback">Please select a valid image
+						file (.jpg, .jpeg, .png).</div>
+				</div>
+
+				<!-- Image Description -->
+				<div id="imageDescriptionFields">
+					<div class="form-group">
+						<label for="imageDescription">Image Description</label>
+						<textarea class="form-control" id="imageDescription"
+							name="imageDescription" rows="3"
+							placeholder="Enter image description" required minlength="10"
+							title="Image description should be at least 10 characters long."></textarea>
+						<div class="invalid-feedback">Image description should be at
+							least 10 characters long.</div>
+					</div>
+				</div>
+
+
+
+
+				<!-- Submit Button -->
+				<button type="submit" class="btn btn-primary btn-block">Add
+					Product</button>
+			</form>
+		</div>
+		<!-- Back Button -->
+		<div class="mt-0 text-end">
+			<a th:href="@{/admin/dashboard}" class="btn btn-secondary">Back
+				to Dashboard</a>
+		</div>
+
+		<!-- Bootstrap JS and Dependencies -->
+		<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+		<script
+			src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+		<script
+			src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+		<script th:src="@{/js/addproduct.js}"></script>
+	</section>
+</body>
+</html>

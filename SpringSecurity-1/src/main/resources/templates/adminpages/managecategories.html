@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Categories</title>
+<style>
+.btn-manage-category {
+	font-size: 14px;
+	padding: 10px 20px;
+}
+
+.form-text-invalid {
+	color: red;
+	font-size: 12px;
+	display: none;
+}
+
+.form-text-invalid.show {
+	display: block;
+}
+</style>
+</head>
+
+<section>
+	<body class="manage-categories-body">
+
+		<div class="manage-categories-container">
+			<div class="manage-categories-header">
+				<h1>Manage Categories</h1>
+				<p>Add, update, or remove categories to keep your inventory
+					organized.</p>
+			</div>
+
+			<div th:if="${errorMessage}" class="alert alert-danger">
+				<p th:text="${errorMessage}"></p>
+			</div>
+
+			<div th:if="${successMessage}" class="alert alert-success">
+				<p th:text="${successMessage}"></p>
+			</div>
+
+
+			<!-- Add Category Section -->
+			<div class="add-category-section" style="display: none;">
+				<h2>Add Category</h2>
+				<form id="addCategoryForm" th:action="@{/admin/categoryprocess}"
+					method="POST" novalidate>
+					<div class="add-category-form-group">
+						<label for="category-name">Category Name</label> <input
+							type="text" id="category-name" name="pCatDesc"
+							placeholder="Enter category name" required
+							pattern="^[a-zA-Z\s\-]+$"
+							title="Category name should only contain letters, spaces, and hyphens.">
+						<small class="form-text-invalid" id="categoryNameError"></small>
+					</div>
+
+					<div class="add-category-form-group">
+						<label for="isactive">Is Active</label> <select id="isactive"
+							name="isActive" required>
+							<option value="" disabled>Select status</option>
+							<option value="true" selected>Active</option>
+							<option value="false">Deactive</option>
+						</select> <small class="form-text-invalid" id="isActiveError">Please
+							select a valid status.</small>
+					</div>
+
+					<div class="add-category-form-buttons">
+						<button type="submit"
+							class="btn-manage-category btn-manage-category-primary">Save</button>
+						<button type="reset"
+							class="btn-manage-category btn-manage-category-secondary">Reset</button>
+					</div>
+				</form>
+			</div>
+
+			<!-- Categories List Section -->
+			<div class="categories-list-section">
+				<h2>Categories List :</h2>
+
+				<div class="category-action-buttons">
+					<button onclick="toggleAddCategoryForm()"
+						class="d-flex justify-content-end btn-manage-category btn-manage-category-primary"
+						style="margin-bottom: 20px; margin-left: 90%;">
+						<i class="bi bi-plus-circle"></i> Add Category
+					</button>
+				</div>
+
+				<!-- No Categories Alert -->
+				<div th:if="${categories == null or #lists.isEmpty(categories)}"
+					class="alert alert-danger text-center" role="alert">No
+					Category available for products at the moment.</div>
+
+				<!-- Categories Table -->
+				<div>
+					<table class="table table-bordered">
+						<thead class="thead-dark">
+							<tr>
+								<th>No.</th>
+								<th>Category Name</th>
+								<th>Status</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<!-- Iterate through categories list -->
+							<tr th:each="category, iterStat : ${categories}">
+								<td th:text="${iterStat.index + 1}">1</td>
+
+								<!-- Display Category Name -->
+								<td><span th:if="${category == null}" style="color: red;">No
+										Category available</span> <span th:if="${category.pCatDesc != null}"
+									th:text="${category.pCatDesc}">Example Category</span></td>
+
+								<td><span th:if="${category == null}" style="color: red;">No
+										Category available</span> <span th:if="${category != null}"
+									th:text="${category.isActive != null ? (category.isActive ? 'Active' : 'Deactive') : 'Deactive'}">Example
+										Category</span></td>
+
+								<!-- Action Buttons -->
+								<td>
+									<div
+										class="d-flex flex-row justify-content-center align-items-center"
+										style="gap: 10px;">
+										<!-- Edit Button -->
+										<form
+											th:action="@{'/admin/selectcategory/' + ${category.pCatId}}"
+											method="GET" style="display: inline;">
+											<button style="height: 42px; width: 42px"
+												class="btn-manage-category btn-category-edit rounded-circle d-flex justify-content-center align-items-center">
+												<i class="fas fa-edit ml-1"></i>
+											</button>
+										</form>
+										<!-- Delete Button -->
+										<!--                                         <form th:action="@{'/admin/deletecategory/'+${category.pCatId}}" method="GET" style="display: inline;"> -->
+										<!--                                             <button type="submit" style="height: 42px; width: 42px" onclick="return confirmDelete()" -->
+										<!--                                                 class="btn-manage-category btn-category-delete rounded-circle d-flex justify-content-center align-items-center"> -->
+										<!--                                                 <i class="fas fa-trash"></i> -->
+										<!--                                             </button> -->
+										<!--                                         </form> -->
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<!-- JavaScript -->
+		<script>
+			// Function to toggle the add category form visibility
+			function toggleAddCategoryForm() {
+				const formContainer = document
+						.querySelector('.add-category-section');
+				formContainer.style.display = formContainer.style.display === 'none'
+						|| formContainer.style.display === '' ? 'block'
+						: 'none';
+			}
+
+			// Function to confirm delete action
+			function confirmDelete() {
+				return confirm("Are you sure you want to delete this category?");
+			}
+
+			// Form validation function for category
+			document
+					.getElementById("addCategoryForm")
+					.addEventListener(
+							"submit",
+							function(event) {
+								const categoryName = document
+										.getElementById("category-name").value;
+								const errorElement = document
+										.getElementById("categoryNameError");
+
+								// Reset error message visibility and validation flag
+								errorElement.classList.remove("show");
+								let isValid = true;
+
+								// Check if the category name is empty or doesn't match the pattern (no numbers allowed)
+								if (!categoryName
+										|| !/^[a-zA-Z\s\-]+$/
+												.test(categoryName)) {
+									isValid = false;
+									errorElement.classList.add("show");
+									document
+											.getElementById('categoryNameError').innerText = 'Category name is required and should only contain letters, spaces, and hyphens (no numbers allowed).';
+								}
+
+								// If the form is invalid, prevent submission
+								if (!isValid) {
+									event.preventDefault();
+								}
+							});
+		</script>
+
+	</body>
+</section>
+</html>

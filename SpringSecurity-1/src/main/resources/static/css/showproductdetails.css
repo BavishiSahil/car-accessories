@@ -1,0 +1,271 @@
+@charset "UTF-8";
+/* Custom styles for Product Gallery */
+/* .body-color{ */
+/* 	background-color:  #f8f9fa; */
+/* } */
+.product-gallery {
+	display: flex;
+	flex-direction: column;
+	width: 400px; /* Fixed width */
+	height: 500px; /* Fixed height */
+	align-items: center;
+	border: 1px solid #ddd; /* Optional: Add border for a polished look */
+	padding: 15px;
+	border-radius: 8px; /* Smooth corners */
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+	background-color: #fff; /* Ensure a clean background */
+	overflow: hidden; /* Prevent content overflow */
+}
+
+.main-image {
+	width: 100%;
+	height: 400px; /* Fixed height */
+	border-radius: 8px;
+	object-fit: contain; /* Contain large images, keep aspect ratio */
+	background-color: #f8f8f8; /* Light background for smaller images */
+	border: 1px solid #ddd; /*Optional border*/
+	margin-bottom: 15px; /* Space between main image and thumbnails */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.thumbnail-images {
+	display: flex;
+	gap: 10px; /* Balanced gap for alignment */
+	flex-wrap: wrap; /* Ensures thumbnails wrap on small screens */
+	margin-top: 0px;
+	justify-content: center;
+}
+
+.thumbnail-images img {
+	width: 60px;
+	height: 60px;
+	cursor: pointer;
+	border-radius: 4px;
+	border: 2px solid #ddd;
+	object-fit: cover;
+	transition: transform 0.2s, border-color 0.2s;
+	/* Add smooth transitions */
+}
+
+.thumbnail-images img:hover {
+	border-color: #ffc107; /* Highlight color */
+	transform: scale(1.1); /* Slight zoom effect */
+}
+
+.no-image {
+	font-size: 1rem;
+	color: #666;
+	text-align: center;
+	margin-top: 20px;
+}
+
+.rating i {
+	color: #ffc107;
+}
+
+.product-info {
+	background-color: #fff;
+	padding: 20px;
+	border-radius: 8px;
+	/* 	margin-right:120px; */
+}
+
+.specifications, .reviews {
+	padding: 20px;
+	border-top: 1px solid #ddd;
+}
+
+/* Responsive adjustments */
+@media ( max-width : 768px) {
+	.main-image {
+		width: 90%;
+	}
+}
+
+@media ( max-width : 576px) {
+	.thumbnail-images img {
+		width: 60px;
+		height: 60px;
+	}
+}
+
+/* Custom styles */
+.tab-content-container {
+	background-color: #f8f9fa;
+	padding: 20px;
+	border-radius: 8px;
+	border: 1px solid #ddd;
+	margin-top: 15px;
+}
+
+.tab-content p {
+	font-size: 14px;
+	color: #333;
+}
+
+.tab-content h5 {
+	font-weight: bold;
+}
+
+.tab-content li {
+	border-bottom: 1px solid #ddd;
+	padding: 10px 0;
+}
+
+/* Custom styling for review section */
+.review-section {
+	padding: 20px;
+}
+
+.review-header {
+	font-weight: bold;
+	font-size: 1.5rem;
+}
+
+.review-item {
+	display: flex;
+	gap: 15px;
+	margin-bottom: 20px;
+}
+
+.review-item img {
+	width: 50px;
+	height: 50px;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.review-content {
+	max-width: 100%;
+}
+
+.reviewer-name {
+	font-weight: bold;
+}
+
+.review-date {
+	font-size: 0.9rem;
+	color: #888;
+}
+
+.rating i {
+	color: #ffc107;
+}
+
+.review-form {
+	background-color: #f8f9fa;
+	padding: 20px;
+	border-radius: 8px;
+}
+
+.review-form h5 {
+	font-weight: bold;
+	margin-bottom: 15px;
+}
+
+.review-form label {
+	font-size: 0.9rem;
+	font-weight: bold;
+}
+
+.review-form .form-control, .review-form .btn {
+	border-radius: 5px;
+}
+
+/* Responsive adjustments */
+@media ( max-width : 576px) {
+	.tab-content p {
+		font-size: 13px;
+	}
+}
+
+.reviews-container {
+	margin-top: 20px;
+	padding: 20px;
+	background-color: #f9f9f9;
+	border-radius: 10px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 15px;
+	padding: 15px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	margin-bottom: 15px;
+}
+
+.review-item img {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 2px solid #ddd;
+}
+
+.review-content {
+	flex-grow: 1;
+}
+
+.reviewer-name {
+	font-weight: bold;
+	color: #333;
+	font-size: 16px;
+}
+
+.review-date {
+	color: #888;
+	font-size: 14px;
+	margin-left: 10px;
+}
+
+.rating i {
+	color: #f4c430;
+	font-size: 16px;
+}
+
+.review-feedback {
+	margin-top: 5px;
+	font-size: 14px;
+	color: #555;
+}
+
+.no-reviews {
+	text-align: center;
+	font-size: 16px;
+	color: #777;
+	padding: 15px;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.reviews-container {
+	max-height: 300px; /* Adjust height as needed */
+	overflow-y: auto;
+	padding-right: 10px;
+	/* Prevents content from being hidden behind the scrollbar */
+}
+
+/* Optional: Customize scrollbar appearance */
+.reviews-container::-webkit-scrollbar {
+	width: 8px;
+}
+
+.reviews-container::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+.reviews-container::-webkit-scrollbar-thumb {
+	background: #888;
+	border-radius: 4px;
+}
+
+.reviews-container::-webkit-scrollbar-thumb:hover {
+	background: #555;
+}

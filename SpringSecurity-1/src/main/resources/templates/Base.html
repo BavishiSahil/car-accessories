@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:fragment="layout(content)">
+<head>
+
+<meta charset="utf-8">
+<title>Car Decor</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="Free HTML Templates" name="keywords">
+<meta content="Free HTML Templates" name="description">
+
+<!-- Favicon -->
+<link href="img/favicon.ico" rel="icon">
+
+<!-- Google Web Fonts -->
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+	rel="stylesheet">
+
+<!-- Font Awesome -->
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+	rel="stylesheet">
+
+<!-- SweetAlert2 CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.css"
+	rel="stylesheet">
+
+<!-- Libraries Stylesheet -->
+<link th:href="@{/lib/owlcarousel/assets/owl.carousel.min.css}"
+	rel="stylesheet">
+
+<!-- jsPDF library -->
+<script
+	src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+	rel="stylesheet"
+	integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+	crossorigin="anonymous">
+
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+	integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+	crossorigin="anonymous"></script>
+
+
+<!-- Customized Bootstrap Stylesheet -->
+<link th:href="@{/css/style.css}" rel="stylesheet">
+
+<link rel="stylesheet" th:href="@{/css/{page}.css(page=${pageType})}">
+
+
+<title>Insert title here</title>
+</head>
+<body>
+	<section class="section">
+		<!-- Topbar Start -->
+		<div class="container-fluid">
+
+			<div class="row bg-secondary py-2 px-xl-5">
+				<div class="col-lg-6 d-none d-lg-block">
+					<div class="d-inline-flex align-items-center">
+						<a class="text-dark" href="">FAQs</a> <span
+							class="text-muted px-2">|</span> <a class="text-dark"
+							th:href="@{/contact}">Help</a> <span class="text-muted px-2">|</span>
+						<a class="text-dark" th:href="@{/contact}">Support</a>
+					</div>
+				</div>
+				<div class="col-lg-6 text-center text-lg-right">
+					<div class="d-inline-flex align-items-center">
+						<a class="text-dark px-2" href=""> <i
+							class="fab fa-facebook-f"></i>
+						</a> <a class="text-dark px-2" href=""> <i class="fab fa-twitter"></i>
+						</a> <a class="text-dark px-2" href=""> <i
+							class="fab fa-linkedin-in"></i>
+						</a> <a class="text-dark px-2" href=""> <i
+							class="fab fa-instagram"></i>
+						</a> <a class="text-dark pl-2" href=""> <i class="fab fa-youtube"></i>
+						</a>
+					</div>
+				</div>
+			</div>
+
+
+			<div class="row align-items-center py-3 px-xl-5">
+				<div class="col-lg-3 d-none d-lg-block">
+					<a href="/" class="text-decoration-none">
+						<h1 class="m-0 display-5 font-weight-semi-bold"
+							style="color: #B0BEC5 !important;">
+							<span class="text-primary font-weight-bold border px-3 mr-1"
+								style="color: #2C3E50 !important;">Car</span>Decor
+						</h1>
+					</a>
+				</div>
+
+
+				<div class="col-lg-6 col-6 text-left" style="position: relative;">
+					<form action="javascript:void(0);">
+						<div class="input-group">
+							<input type="text" class="form-control" id="search-input"
+								placeholder="Search for products">
+							<div class="input-group-append" style="margin-left: 10px;">
+								<span class="input-group-text bg-transparent text-primary">
+									<i class="fa fa-search"></i>
+								</span>
+							</div>
+						</div>
+						<!-- Dropdown for search results -->
+						<ul id="search-results" class="list-group"
+							style="position: absolute; top: 100%; left: 0; width: 100%; display: none; z-index: 1000;"></ul>
+					</form>
+				</div>
+
+
+
+
+				<!-- Right Column (Icons) -->
+				<div
+					class="col-lg-3 col-6 d-flex justify-content-end align-items-center">
+					<!-- Profile Button -->
+					<div class="text-center mx-2">
+						<a th:href="@{/user/profile}" class="btn border"
+							style="width: 40px; height: 40px; padding: 5px;"> <i
+							class="fas fa-user text-primary"></i> <span class="badge">0</span>
+						</a>
+						<p style="margin-top: 5px; font-size: 12px;">Profile</p>
+					</div>
+
+					<!-- Wishlist Button -->
+					<div class="text-center mx-2">
+						<a th:href="@{/user/wishlists}" class="btn border"
+							style="width: 40px; height: 40px; padding: 5px;"> <i
+							class="fas fa-heart text-primary"></i> <span class="badge">0</span>
+						</a>
+						<p style="margin-top: 5px; font-size: 12px;">Wishlist</p>
+					</div>
+
+					<!-- Cart Button -->
+					<div class="text-center mx-2">
+						<a th:href="@{/user/showcart}"
+							class="btn border position-relative"
+							style="width: 40px; height: 40px; padding: 5px;"> <i
+							class="fas fa-shopping-cart text-primary"></i> <!-- Show cart quantity if greater than 0 -->
+							<span
+							th:if="${session.cartQuantity != null and session.cartQuantity > 0}"
+							class="badge bg-danger position-absolute top-0 start-100 translate-middle"
+							th:text="${session.cartQuantity}"> </span> <!-- Show '0' when cart is empty -->
+							<span
+							th:if="${session.cartQuantity == null or session.cartQuantity == 0}"
+							class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+								0 </span>
+						</a>
+						<p style="margin-top: 5px; font-size: 12px;">Cart</p>
+					</div>
+
+
+				</div>
+
+
+				<!-- Navbar Start -->
+				<nav
+					class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0 ml-3">
+					<a href="" class="text-decoration-none d-block d-lg-none"> </a>
+					<button type="button" class="navbar-toggler" data-toggle="collapse"
+						data-target="#navbarCollapse">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+					<div class="collapse navbar-collapse justify-content-between"
+						style="background-color: #FAFAFA;" id="navbarCollapse">
+						<div class="navbar-nav mr-auto py-0">
+							<a th:href="@{/}" class="nav-item nav-link active">Home</a> <a
+								th:href="@{/shop}" class="nav-item nav-link">Shop</a>
+							<!-- 							<a th:href="@{detail}" class="nav-item nav-link">Shop Detail</a> -->
+							<div class="nav-item dropdown">
+								<a href="#" class="nav-link dropdown-toggle"
+									data-toggle="dropdown">Pages</a>
+								<div class="dropdown-menu rounded-0 m-0">
+									<a th:href="@{/user/showcart}" class="dropdown-item">Shopping
+										Cart</a>
+									<!-- 									<a -->
+									<!-- 										th:href="@{/user/checkout}" class="dropdown-item">Checkout</a> -->
+								</div>
+							</div>
+							<a th:href="@{/contact}" class="nav-item nav-link">Contact</a>
+						</div>
+						<div class="navbar-nav ml-auto py-0">
+							<!-- Show "Login" button only if the user is NOT logged in -->
+							<a th:href="@{/login}" class="nav-item nav-link"
+								style="padding: 10px 20px; background-color: #1A237E; color: white; border-radius: 5px; text-decoration: none; font-weight: bold; margin-right: 10px; transition: background-color 0.3s;"
+								sec:authorize="isAnonymous()"> Login </a>
+
+							<!-- Show "Register" button only if the user is NOT logged in -->
+							<a th:href="@{/register}" class="nav-item nav-link"
+								style="padding: 10px 20px; background-color: #E4B1AB; color: white; border-radius: 5px; text-decoration: none; font-weight: bold; transition: background-color 0.3s;"
+								sec:authorize="isAnonymous()"> Register </a>
+
+							<!-- Show "Logout" button if the user IS logged in -->
+							<a th:href="@{/logout}" class="nav-item nav-link"
+								style="padding: 6px 16px; background: linear-gradient(90deg, rgba(255, 0, 0, 0.8), rgba(200, 0, 0, 0.9)); color: white; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 14px; margin-right: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;"
+								onmouseover="this.style.background='linear-gradient(90deg, rgba(255, 80, 80, 0.9), rgba(200, 50, 50, 1))'; this.style.transform='scale(1.05)';"
+								onmouseout="this.style.background='linear-gradient(90deg, rgba(255, 0, 0, 0.8), rgba(200, 0, 0, 0.9))'; this.style.transform='scale(1)';"
+								sec:authorize="isAuthenticated()"> <i
+								class="fa fa-sign-out-alt"
+								style="margin-right: 6px; font-size: 12px;"></i> Logout
+							</a>
+
+
+						</div>
+
+
+					</div>
+				</nav>
+			</div>
+		</div>
+
+		<!-- Topbar End -->
+
+
+
+
+
+		<div class="container-fluid mb-5">
+			<div class="row border-top px-xl-5"
+				style="background-color: #FAFAFA !important;">
+				<!-- Categories Button -->
+				<a
+					class="btn shadow-none d-flex align-items-center justify-content-between text-black w-100"
+					style="background-color: #C5D3FF;">Categories :</a>
+
+				<!-- Navbar with Reduced Height -->
+				<nav class="navbar navbar-expand-lg navbar-light shadow-sm"
+					style="padding: 5px 0 !important; min-height: 40px !important;">
+					<div class="container-fluid px-4">
+						<!-- Navigation Links (Left-Aligned) -->
+						<div class="collapse navbar-collapse" id="navbarCollapse">
+							<ul class="navbar-nav">
+								<!-- Dynamically Generate Main Categories -->
+								<li th:each="category : ${allCategoriees}" class="nav-item">
+									<a th:href="@{'/category/' + ${category.pCatId}}"
+									th:text="${category.pCatDesc}"
+									class="nav-link px-1 mx-2 fw-semibold"></a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</nav>
+
+			</div>
+		</div>
+
+	</section>
+
+
+	<div th:replace="${content}"></div>
+
+
+
+	<!-- Footer Start -->
+	<div class="container-fluid bg-secondary text-dark mt-5 pt-5">
+		<div class="row px-xl-5 pt-5">
+			<div class="col-lg-4 col-md-12 mb-5 pr-3 pr-xl-5">
+				<a href="" class="text-decoration-none">
+					<h1 class="mb-4 display-5 font-weight-semi-bold">
+						<span
+							class="text-primary font-weight-bold border border-white px-3 mr-1"
+							style="color: #2C3E50 !important;">Car</span><span
+							style="color: #B0BEC5 !important;">Decor</span>
+					</h1>
+				</a>
+				<p></p>
+				<p class="mb-2">
+					<i class="fa fa-map-marker-alt text-primary mr-3"></i>Shop No-5,
+					Sai Residency, below Ashish Restaurant, Kailashdham Society,
+					Mahavir Nagar Society, Katargam, Surat, Gujarat 395004.
+				</p>
+				<p class="mb-2">
+					<i class="fa fa-envelope text-primary mr-3"></i>support@cardecor.com
+				</p>
+				<p class="mb-0">
+					<i class="fa fa-phone-alt text-primary mr-3"></i>+91 93747 26821
+				</p>
+			</div>
+			<div class="col-lg-8 col-md-12">
+
+				<div class="row" style="margin-left: 350px;">
+					<div class="col-md-4 mb-5">
+						<h5 class="font-weight-bold text-dark mb-4">Quick Links</h5>
+						<div class="d-flex flex-column justify-content-start">
+							<a class="text-dark mb-2" th:href="@{/}"><i
+								class="fa fa-angle-right mr-2"></i>Home</a> <a
+								class="text-dark mb-2" th:href="@{/shop}"><i
+								class="fa fa-angle-right mr-2"></i>Our Shop</a> <a
+								class="text-dark mb-2" th:href="@{/user/showcart}"><i
+								class="fa fa-angle-right mr-2"></i>Shopping Cart</a> <a
+								class="text-dark mb-2" th:href="@{/showusercoupons}"><i
+								class="fa fa-angle-right mr-2"></i>Show Coupons</a> <a
+								class="text-dark mb-2" th:href="@{/contact}"><i
+								class="fa fa-angle-right mr-2"></i>Contact Us</a> <a
+								class="text-dark mb-2"
+								th:if="${#authorization.expression('!isAuthenticated()')}"
+								th:href="@{/adminlogin}"> <i class="fa fa-angle-right mr-2"></i>Admin's
+								Login
+							</a>
+
+						</div>
+					</div>
+
+					<!-- 					<div class="col-md-4 mb-5 ms-auto"> -->
+					<!-- 						<h5 class="font-weight-bold text-dark mb-4">Newsletter</h5> -->
+					<!-- 						<form action=""> -->
+					<!-- 							<div class="form-group"> -->
+					<!-- 								<input type="text" class="form-control border-0 py-4" -->
+					<!-- 									placeholder="Your Name" required="required" /> -->
+					<!-- 							</div> -->
+					<!-- 							<div class="form-group"> -->
+					<!-- 								<input type="email" class="form-control border-0 py-4" -->
+					<!-- 									placeholder="Your Email" required="required" /> -->
+					<!-- 							</div> -->
+					<!-- 							<div> -->
+					<!-- 								<button class="btn btn-primary border-0 py-3 w-100" -->
+					<!-- 									type="submit">Subscribe Now</button> -->
+					<!-- 							</div> -->
+					<!-- 						</form> -->
+					<!-- 					</div> -->
+
+				</div>
+
+			</div>
+		</div>
+		<div class="row border-top border-light mx-xl-5 py-4">
+			<div class="col-md-6 px-xl-0">
+				<p class="mb-md-0 text-center text-md-left text-dark">
+					&copy; <a class="text-dark font-weight-semi-bold" href="/">Car
+						Decor</a>. All Rights Reserved.
+
+					<!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+					Designed by <a class="text-dark font-weight-semi-bold" href="/">Car
+						Decor</a>
+				</p>
+			</div>
+			<div class="col-md-6 px-xl-0 text-center text-md-right">
+				<img class="img-fluid" th:src="@{/img/extra/payments.png}" alt="">
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+
+
+	<!-- Back to Top -->
+	<a href="#" class="btn btn-primary back-to-top"><i
+		class="fa fa-angle-double-up"></i></a>
+
+
+	<!-- JavaScript Libraries -->
+	<script th:src="@{https://code.jquery.com/jquery-3.4.1.min.js}"></script>
+	<script
+		th:src="@{https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/lib/easing/easing.min.js}"></script>
+	<script th:src="@{/lib/owlcarousel/owl.carousel.min.js}"></script>
+
+	<!--     Contact Javascript File -->
+	<script th:src="@{/mail/jqBootstrapValidation.min.js}"></script>
+	<script th:src="@{/mail/contact.js}"></script>
+
+	<!-- Template Javascript -->
+	<script th:src="@{/js/main.js}"></script>
+
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script
+		src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+	<script type="text/javascript">
+	
+	
+	document.addEventListener("DOMContentLoaded", function () {
+	    const searchInput = document.getElementById('search-input');
+	    const searchResults = document.getElementById('search-results');
+
+	    searchInput.addEventListener('input', async function () {
+	        const query = searchInput.value.trim();
+	        if (query.length === 0) {
+	            searchResults.style.display = 'none'; // Hide dropdown if query is empty
+	            searchResults.innerHTML = '';
+	            return;
+	        }
+
+	        try {
+	            const response = await fetch(`/user/search?query=${encodeURIComponent(query)}`);
+	            if (response.ok) {
+	                const products = await response.json();
+
+	                // Clear previous results
+	                searchResults.innerHTML = '';
+	                if (products.length > 0) {
+	                    // Populate results
+	                    products.forEach(product => {
+	                        const item = document.createElement('li');
+	                        item.className = 'list-group-item list-group-item-action';
+	                        item.textContent = product.pName;
+	                        item.style.cursor = 'pointer';
+
+	                        // Add click event to redirect to product page
+	                        item.addEventListener('click', () => {
+	                            window.location.href = `/user/product/${product.pId}`; // Redirect to product page
+	                        });
+
+	                        searchResults.appendChild(item);
+	                    });
+	                    searchResults.style.display = 'block'; // Show dropdown
+	                } else {
+	                    searchResults.style.display = 'none'; // Hide dropdown if no results
+	                }
+	            } else {
+	                console.error("Failed to fetch products");
+	            }
+	        } catch (error) {
+	            console.error("Error fetching products:", error);
+	        }
+	    });
+
+	    // Hide dropdown when clicking outside
+	    document.addEventListener('click', function (event) {
+	        if (!searchInput.contains(event.target) && !searchResults.contains(event.target)) {
+	            searchResults.style.display = 'none';
+	        }
+	    });
+	});
+
+
+	</script>
+
+
+</body>
+</html>

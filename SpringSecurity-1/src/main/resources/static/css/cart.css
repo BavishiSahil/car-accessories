@@ -1,0 +1,135 @@
+.cart-container, .checkout-container {
+	max-width: 900px;
+	margin: 50px auto;
+	padding: 20px;
+	background-color: #f8f9fa;
+	box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+	border-radius: 10px;
+}
+
+#quantity {
+	width:3em;
+}
+
+.cart-container {
+	background-color: #f8f9fa;
+}
+
+.cart-item {
+	border-bottom: 1px solid #ddd;
+	padding: 20px 0;
+	transition: background-color 0.2s ease;
+}
+
+.cart-item:hover {
+	background-color: #f1f1f1;
+}
+
+.cart-item img {
+	width: 200px;
+	height: auto;
+	border-radius: 5px;
+}
+
+.cart-item-details h5 {
+	font-weight: bold;
+	color: #343a40;
+}
+
+.cart-item-details p {
+	font-size: 0.9em;
+	color: #666;
+}
+
+.cart-item-price, .cart-item-total {
+	font-size: 1.2em;
+	font-weight: bold;
+	color: #007bff;
+}
+
+.summary, .cart-summary {
+	font-size: 1.1em;
+	font-weight: bold;
+	padding: 20px 0;
+	border-top: 2px solid #ddd;
+	color: #495057;
+}
+
+.btn-remove {
+	background-color: #dc3545;
+	color: white;
+	border: none;
+}
+
+.btn-remove:hover {
+	background-color: #c82333;
+}
+
+.btn-place-order, .checkout-btn {
+	width: 100%;
+	padding: 15px;
+	font-size: 1.1em;
+	font-weight: bold;
+	background-color: #28a745;
+	border: none;
+	color: white;
+	border-radius: 5px;
+	transition: background-color 0.2s ease;
+}
+
+.btn-place-order:hover, .checkout-btn:hover {
+	background-color: #218838;
+}
+
+
+
+
+.card {
+    height: 100%;
+    transition: box-shadow 0.3s ease-in-out;
+    width:279px;
+    
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: background-color 0.2s ease-in-out;
+}
+
+.wishlist-btn:hover {
+    background-color: #f8f9fa;
+}
+
+.wishlist-btn i {
+    color: #6c757d;
+    transition: color 0.2s ease-in-out;
+}
+
+.wishlist-btn.active i {
+    color: #dc3545;
+}
+
+.product-grid {
+	display:grid;
+	grid-template-columns: repeat(4,1fr);
+}

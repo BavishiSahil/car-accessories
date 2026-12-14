@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="Base::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Car Decor</title>
+<style>
+</style>
+</head>
+<body>
+	<section>
+		<div class="container">
+			<h2>Contact Us</h2>
+
+			<div class="contact-box">
+				<!-- Contact Info -->
+				<div class="contact-info">
+					<h3>Get in Touch</h3>
+					<p>
+						<strong>📍 Address:</strong> Shop No-5, Sai Residency, below
+						Ashish Restaurant, Kailashdham Society, Mahavir Nagar Society,
+						Katargam, Surat, Gujarat 395004.
+					</p>
+					<p>
+						<strong>📞 Phone:</strong> +91 93747 26821
+					</p>
+					<p>
+						<strong>📧 Email:</strong> support@cardecor.com
+					</p>
+					<p>
+						<strong>⏰ Business Hours:</strong> Mon - Fri, 9AM - 8PM <br>
+						Sunday, 9AM - 11:30AM
+					</p>
+				</div>
+
+<!-- 				Contact Form -->
+<!-- 				<div class="contact-form"> -->
+<!-- 					<h3>Send a Message</h3> -->
+<!-- 					<form id="contactForm"> -->
+<!-- 						<input type="text" id="name" placeholder="Your Name" required> -->
+<!-- 						<input type="email" id="email" placeholder="Your Email" required> -->
+<!-- 						<textarea id="message" placeholder="Your Message" rows="5" -->
+<!-- 							required></textarea> -->
+<!-- 						<button type="submit">Send Message</button> -->
+<!-- 					</form> -->
+<!-- 					<p id="responseMsg" style="color: green; display: none;">Message -->
+<!-- 						sent successfully!</p> -->
+<!-- 				</div> -->
+			</div>
+
+			<!-- Google Maps -->
+			<div class="map-container">
+				<h3>Our Location</h3>
+				<iframe
+					th:src="@{https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.039391933077!2d72.83582107471982!3d21.230286480827356!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04ec4bce08357%3A0xd2ed1ce38ad48523!2sShreeji%20Car%20Decor!5e0!3m2!1sen!2sin!4v1739085416130!5m2!1sen!2sin}"
+					width="600" height="450" style="border: 0;" allowfullscreen=""
+					loading="lazy"> </iframe>
+
+			</div>
+		</div>
+
+		<script>
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+
+            if(name && email && message) {
+                document.getElementById("responseMsg").style.display = "block";
+                setTimeout(() => {
+                    document.getElementById("responseMsg").style.display = "none";
+                }, 3000);
+
+                document.getElementById("contactForm").reset();
+            }
+        });
+    </script>
+	</section>
+</body>
+</html>

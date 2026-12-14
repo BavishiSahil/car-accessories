@@ -1,0 +1,32 @@
+@charset "UTF-8";
+
+.icon {
+	width: 16px;
+	height: 16px;
+	vertical-align: text-bottom;
+}
+
+.order-status {
+	width: 10px;
+	height: 10px;
+	display: inline-block;
+	border-radius: 50%;
+	margin-right: 5px;
+}
+
+.status-completed {
+	background-color: #28a745;
+}
+
+.status-processing {
+	background-color: #ffc107;
+}
+
+.status-cancelled {
+	background-color: #dc3545;
+}
+
+.table-responsive {
+	max-height: 600px;
+	overflow-y: auto;
+}

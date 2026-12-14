@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Payments</title>
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+</head>
+<body>
+	<section>
+		<div class="container mt-5">
+			<h2 class="mb-4">Manage Payments</h2>
+
+			<!-- 			<form -->
+			<!-- 				class="mb-3 d-flex justify-content-between align-items-center" -->
+			<!-- 				id="filterForm"> -->
+			<!-- 				<input type="text" class="form-control w-25" name="paymentId" -->
+			<!-- 					placeholder="Search by Payment ID" id="search-payment" -->
+			<!-- 					th:value="${filterPaymentId}" onkeyup="searchPayment()"> -->
+			<!-- 				<div> -->
+			<!-- 					Dropdown for search results -->
+			<!-- 					<ul id="search-payment-results" class="list-group" -->
+			<!-- 						style="position: absolute; top: 100%; left: 0; width: 100%; display: none; z-index: 1000;"></ul> -->
+			<!-- 					   -->
+			<!-- 				</div> -->
+			<!-- 			</form> -->
+
+			<!-- No Offers Alert -->
+			<div th:if="${allOrders == null or #lists.isEmpty(allOrders)}"
+				class="alert alert-danger text-center" role="alert">No Payment
+				available at the moment.</div>
+
+			<table class="table table-hover">
+				<thead class="table-dark">
+					<tr>
+						<th>ID</th>
+						<th>User</th>
+						<th>Date</th>
+						<th>Method</th>
+						<th>Status</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody id="paymentTableBody">
+					<tr th:each="Order : ${allOrders}">
+						<td th:text="${Order.managePayment.paymentId}"></td>
+						<td th:text="${Order.user.uName}"></td>
+						<td
+							th:text="${#temporals.format(Order.managePayment.paymentDateTime, 'dd-MM-yyyy HH:mm:ss a')}"></td>
+<!-- 						<td th:text="'₹ '  + ${Order.totalPriceWithTaxAndShipping}"></td> -->
+						<td th:text="${Order.managePayment.paymentMethod}"></td>
+						<td><span
+							th:classappend="'badge ' + (${Order.managePayment.status} == 'Success' ? 'badge-success' : (${Order.managePayment.status} == 'Pending' ? 'badge-warning' : 'badge-danger'))"
+							th:text="${Order.managePayment.status}"> </span></td>
+
+						<td><a class="btn btn-info btn-sm rounded-circle"
+							style="height: 42px; width: 42px;"
+							th:href="@{'/admin/viewpayment/' + ${Order.managePayment.paymentId}}">
+								<i class="fas fa-eye"></i>
+						</a> <!-- 							<button class="btn btn-danger btn-sm">Delete</button> -->
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+
+		<script type="text/javascript">
+			// 		document.addEventListener("DOMContentLoaded", function () {
+			// 		    const searchInput = document.getElementById('search-payment');
+			// 		    const searchResults = document.getElementById('search-payment-results');
+
+			// 		    searchInput.addEventListener('input', async function () {
+			// 		        const query = searchInput.value.trim();
+			// 		        if (query.length === 0) {
+			// 		            searchResults.style.display = 'none'; // Hide dropdown if query is empty
+			// 		            searchResults.innerHTML = '';
+			// 		            return;
+			// 		        }
+
+			// 		        try {
+			// 		            const response = await fetch(`/admin/searchpayment?query=${encodeURIComponent(query)}`);
+			// 		            if (response.ok) {
+			// 		                const payments = await response.json();
+			// 						console.log(payment.paymentId);
+			// 		                // Clear previous results
+			// 		                searchResults.innerHTML = '';
+			// 		                if (payments.length > 0) {
+			// 		                    // Populate results
+			// 		                    payments.forEach(payment => {
+			// 		                        const item = document.createElement('li');
+			// 		                        item.className = 'list-group-item list-group-item-action';
+			// 		                        item.textContent = payment.paymentId;
+			// 		                        item.style.cursor = 'pointer';
+
+			// 		                        // Add click event to redirect to product page
+			// 		                        item.addEventListener('click', () => {
+			// 		                            window.location.href = `/admin/paymentsearch/${payment.paymentId}`; // Redirect to product page
+			// 		                        });
+
+			// 		                        searchResults.appendChild(item);
+			// 		                    });
+			// 		                    searchResults.style.display = 'block'; // Show dropdown
+			// 		                } else {
+			// 		                    searchResults.style.display = 'none'; // Hide dropdown if no results
+			// 		                }
+			// 		            } else {
+			// 		                console.error("Failed to fetch products");
+			// 		            }
+			// 		        } catch (error) {
+			// 		            console.error("Error fetching products:", error);
+			// 		        }
+			// 		    });
+
+			// 		    // Hide dropdown when clicking outside
+			// 		    document.addEventListener('click', function (event) {
+			// 		        if (!searchInput.contains(event.target) && !searchResults.contains(event.target)) {
+			// 		            searchResults.style.display = 'none';
+			// 		        }
+			// 		    });
+			// 		});
+		</script>
+
+		<!-- Searching -->
+		<script>
+			// 		function searchPayment() {
+			//             let query = document.getElementById("search-payment").value;
+			//             console.log(query);
+			//             if (query.trim().length >= 1) {
+			//                 let queryString = query.trim();
+			//                 fetch(`/admin/searchpayment?query=${queryString}`)
+			//                     .then(response => response.json())
+			//                     .then(orders => {
+			//                     	console.log(orders);
+			//                     	const tableBody = document.getElementById('paymentTableBody'); // Ensure this ID exists in your HTML
+			//                         tableBody.innerHTML = ''; // Clear previous data
+
+			//                         orders.forEach(order => {
+			//                             const row = document.createElement('tr');
+
+			//                             row.innerHTML = `
+			//                                 <td>${order.managePayment.paymentId}</td>
+			//                                 <td>${order.user.uName}</td>
+			//                                 <td>${formatDate(order.managePayment.paymentDateTime)}</td>
+			//                                 <td>${order.totalPrice}</td>
+			//                                 <td>${order.managePayment.paymentMethod}</td>
+			//                                 <td>
+			//                                     <span class="badge ${getStatusClass(order.managePayment.status)}">
+			//                                         ${order.managePayment.status}
+			//                                     </span>
+			//                                 </td>
+			//                                 <td>
+			//                                     <a class="btn btn-info btn-sm rounded-circle" style="height: 42px; width: 42px;"
+//                                        href="/admin/viewpayment/${order.managePayment.paymentId}">
+			//                                         <i class="fas fa-eye"></i>
+			//                                     </a>
+			//                                 </td>
+			//                             `;
+
+			//                             tableBody.appendChild(row);
+			//                         });
+			//                     })
+			//                     .catch();
+
+			//             }
+			//         }
+		</script>
+	</section>
+</body>
+</html>

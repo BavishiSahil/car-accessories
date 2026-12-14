@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product</title>
+<!-- Bootstrap CSS -->
+<link
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+	rel="stylesheet">
+<!-- Custom CSS -->
+
+</head>
+<body>
+	<section>
+		<div class="container mb-5">
+			<h2>Edit Product</h2>
+
+			<form th:action="@{/admin/updatesuccess}" method="POST"
+				enctype="multipart/form-data" id="editProductForm">
+				<div class="form-group">
+					<input type="hidden" id="productId" name="productId"
+						th:value="${product.pId}">
+				</div>
+				<!-- Product Name -->
+				<div class="form-group">
+					<label for="productName">Product Name</label> <input type="text"
+						class="form-control" id="productName" name="productName"
+						th:value="${product.pName}" required>
+					<div class="invalid-feedback">Product name should only
+						contain letters, numbers, spaces, and hyphens.</div>
+				</div>
+
+
+				<!--     Product Description -->
+				<div class="form-group">
+					<label for="productDescription">Product Description</label>
+					<textarea class="form-control" id="productDescription"
+						name="productDescription" rows="4"
+						th:text="${product.pDescription}" required></textarea>
+					<div class="invalid-feedback">Description should be at least
+						20 characters long.</div>
+				</div>
+
+				<!--     Product Category -->
+				<div class="form-group">
+					<label for="productCategory">Category</label> <select
+						class="form-control" id="productCategory" name="productCategory"
+						required>
+						<option th:each="category : ${categories}"
+							th:value="${category.pCatId}" th:text="${category.pCatDesc}"
+							th:selected="${category == product.pCategory}" required></option>
+					</select>
+					<div class="invalid-feedback">Please select a category.</div>
+				</div>
+
+				<div class="form-group">
+					<label for="isActive">Product Status</label> <select
+						class="form-control" id="isActive" name="isActive">
+						<option value="true"
+							th:selected="${product.isActive == null or product.isActive}">Active</option>
+						<option value="false" th:selected="${product.isActive == false}">Deactive</option>
+					</select>
+				</div>
+
+
+				<!--     Price and Stock -->
+				<div class="form-row">
+					<div class="form-group col-md-6">
+						<label for="productPrice">Price(₹)</label> <input type="number"
+							class="form-control" id="productPrice" name="productPrices"
+							th:value="${product.pStock != null and product.pStock.size() > 0 and product.pStock[0].psPrice != null ? product.pStock[0].psPrice : ''}"
+							required>
+						<div class="invalid-feedback"
+							th:text="${product.pStock == null or product.pStock.isEmpty() or product.pStock[0].psPrice == null} ? 'Price is required.' : 'Price must be between 1 and 100,000.'">
+						</div>
+					</div>
+
+					<div class="form-group col-md-6">
+						<label for="productStock">Stock Quantity</label> <input
+							type="number" class="form-control" id="productStock"
+							name="productStocks"
+							th:value="${product.pStock != null and product.pStock.size() > 0 and product.pStock[0].psQty != null ? product.pStock[0].psQty : ''}"
+							required>
+						<div class="invalid-feedback"
+							th:text="${product.pStock == null or product.pStock.isEmpty() or product.pStock[0].psQty == null} ? 'Stock quantity is required.' : 'Stock must be between 1 and 30.'">
+						</div>
+					</div>
+				</div>
+
+
+				<!--     Feature Fields -->
+				<div class="form-group">
+					<label>Feature Names</label>
+					<div id="featureFields">
+						<div th:each="feature, stat : ${product.pFeature}"
+							class="row feature-field mb-3"
+							th:attr="data-feature-id=${feature.fid}">
+							<div class="col-md-5">
+								<input type="text" class="form-control" name="featureNames[]"
+									th:value="${feature.fName}" required>
+								<div class="invalid-feedback">Feature name should only
+									contain letters, numbers, spaces, and hyphens.</div>
+							</div>
+							<div class="col-md-5">
+								<input type="text" class="form-control"
+									name="featureDescriptions[]" th:value="${feature.fDescription}"
+									required>
+								<div class="invalid-feedback">Feature description must be
+									at least 5 characters long.</div>
+							</div>
+							<div class="col-md-2">
+								<button type="button" class="btn btn-danger remove-feature-btn">Remove</button>
+							</div>
+						</div>
+
+
+					</div>
+					<button type="button" class="btn btn-success" id="addFeatureBtn">Add
+						More Features</button>
+				</div>
+
+				<!--     Current Image Preview -->
+				<div class="form-group">
+					<label>Current Product Images</label>
+					<div class="mb-3">
+						<th:block th:each="img, iterStat : ${product.pImage}">
+							<div class="image-container"
+								style="position: relative; display: inline-block; margin-right: 15px;">
+								<!-- Display Image -->
+								<img th:src="@{${img.iPath}}" alt="Product Image"
+									class="img-thumbnail" style="max-height: 150px;">
+
+								<!-- Cancel Button -->
+								<button type="button" class="btn btn-danger btn-sm"
+									style="position: absolute; top: 5px; right: 5px; border-radius: 50%;"
+									th:data-image-id="${img.iId}"
+									th:data-product-id="${product.pId}" onclick="deleteImage(this)">
+									&times;</button>
+							</div>
+						</th:block>
+					</div>
+
+					<label for="productImage">Update Product Image</label>
+					<div class="custom-file">
+						<input type="file" multiple class="custom-file-input"
+							id="productImage" name="productImage"> <label
+							class="custom-file-label" for="productImage">Choose file</label>
+						<div class="invalid-feedback">Please select a valid image
+							file (.jpg, .jpeg, .png).</div>
+					</div>
+				</div>
+
+				<!-- Image Descriptions -->
+				<div id="imageDescriptionFields">
+					<th:block th:each="image, iterStat : ${product.pImage}">
+						<div class="form-group">
+							<label th:for="'imageDescription' + ${iterStat.index}">Image
+								Description [[${iterStat.index + 1}]]</label>
+							<textarea class="form-control"
+								th:id="'imageDescription' + ${iterStat.index}"
+								name="imageDescriptions[]" rows="3"
+								placeholder="Enter image description" required minlength="10"
+								title="Image description should be at least 10 characters long."
+								th:text="${image.iDescription}"></textarea>
+							<div class="invalid-feedback">Image description should be
+								at least 10 characters long.</div>
+						</div>
+					</th:block>
+				</div>
+
+
+				<!-- Submit Button -->
+				<button type="submit" class="btn btn-primary btn-block">Update
+					Product</button>
+			</form>
+
+		</div>
+
+		<!-- Bootstrap JS and dependencies -->
+		<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+		<script
+			src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+		<script
+			src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+		<script th:src="@{/js/updateproduct.js}"></script>
+
+	</section>
+</body>
+</html>

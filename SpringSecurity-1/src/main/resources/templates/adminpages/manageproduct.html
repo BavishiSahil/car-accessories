@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product List</title>
+<!-- Bootstrap CSS -->
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<!-- Font Awesome CSS (direct CDN link) -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+</head>
+<body>
+	<section>
+		<div class="container">
+			<h1>Product List :</h1>
+
+
+			<!-- No Offers Alert -->
+			<div th:if="${products == null or #lists.isEmpty(products)}"
+				class="alert alert-danger text-center" role="alert">No Product
+				available at the moment.</div>
+
+			<!-- Add Product Button -->
+			<div class="d-flex justify-content-end mb-3">
+				<button class="btn btn-success"
+					th:onclick="|window.location.href='/admin/addproduct'|">
+					<i class="fas fa-plus"></i> Add Product
+				</button>
+			</div>
+
+
+			<table class="table table-bordered">
+				<thead class="thead-dark">
+					<tr>
+						<th>Image</th>
+						<th>Product ID</th>
+						<th>Product Name</th>
+						<th>Product Price(₹)</th>
+						<th>Product QOH</th>
+						<th>Category</th>
+						<th>Status</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<th:block th:each="product : ${products}">
+						<tr>
+							<!-- Product Image with Conditional Display -->
+							<td class="product-image">
+								<div
+									th:if="${product.pImage != null && product.pImage.size() == 1}">
+									<ul>
+										<li><img th:src="@{${product.pImage[0].iPath}}"
+											alt="Product Image"></li>
+									</ul>
+								</div>
+								<div
+									th:if="${product.pImage == null || product.pImage.isEmpty()}">
+									<span>No Image Available</span>
+								</div> <!-- Additional Images Display (only when there are multiple images) -->
+								<div
+									th:if="${product.pImage != null && product.pImage.size() > 1}">
+									<ul>
+										<th:block th:each="img : ${product.pImage}">
+											<li><img th:src="@{${img.iPath}}" alt="Product Image"></li>
+										</th:block>
+									</ul>
+								</div>
+							</td>
+
+							<!-- Product ID -->
+							<td th:text="${product.pId}"></td>
+							<!-- Product Name -->
+							<td th:text="${product.pName}"></td>
+							<!-- Product Price -->
+							<td
+								th:text="'₹ ' + ${product.pStock.size()!=0 ? product.pStock[0].psPrice : 'No Stock'}"></td>
+							<!-- Product Price -->
+							<td th:text="${product.totalQty}"></td>
+							<!-- Product Category -->
+							<td
+								th:text="${product.pCategory != null ? product.pCategory.pCatDesc : 'N/A'}"></td>
+							<td><span
+								th:text="${product.isActive == null or product.isActive ? 'Active' : 'Deactive'}"
+								th:class="${product.isActive == null or product.isActive ? 'text-success' : 'text-danger'}">
+							</span></td>
+
+
+							<!-- Manage Feature Actions -->
+							<td class="product-action-buttons"
+								style="vertical-align: center;">
+								<!-- Show Product Details --> <a
+								th:href="@{'/admin/productdetails/' + ${product.pId}}"
+								class="btn btn-info btn-icon" title="Show Product Details">
+									<i class="fas fa-eye"></i>
+							</a> <!-- Update Feature --> <a
+								th:href="@{'/admin/updateproduct/' + ${product.pId}}"
+								class="btn btn-update btn-icon" title="Update Feature"> <i
+									class="fas fa-edit"></i>
+							</a> <!-- Delete Feature --> <!-- 	<a --> <!-- 								th:href="@{'/admin/deleteproduct/' + ${product.pId}}" -->
+								<!-- 								class="btn btn-danger btn-icon" title="Delete Feature" -->
+								<!-- 								onclick="return confirm('Are you sure you want to delete this feature?');"> -->
+								<!-- 									<i class="fas fa-trash"></i> --> <!-- 							</a> -->
+							</td>
+						</tr>
+					</th:block>
+				</tbody>
+			</table>
+		</div>
+
+
+		<!-- Font Awesome Script (with direct CDN link) -->
+		<script
+			src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+	</section>
+</body>
+</html>

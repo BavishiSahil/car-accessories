@@ -1,0 +1,121 @@
+@charset "UTF-8";
+
+/* Distribute columns evenly */
+.table {
+	table-layout: auto;
+	height:100%; /* Enforces fixed column widths */
+}
+
+
+/* .table td:last-child {
+	border-right: none; Remove border from the last column
+}
+ */
+/* Add vertical lines between table cells and headers */
+.table th, .table td {
+	width: 180px;
+	vertical-align: middle; /* Vertically center content */
+	text-align: left; /* Center content horizontally */
+	border-right: 1px solid #ccc; /*Gray vertical line*/
+}
+
+
+
+/* .table th:last-child, .table td:last-child { */
+/* 	border-right: none; Remove border from the last column */
+/* } */
+
+.img-circle {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* Button styles */
+.btn-icon {
+	font-size: 10px; /* Smaller icon size */
+	font-weight: bold;
+	padding: 10px 15px;
+	border-radius: 25px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 50px;
+	height: 50px;
+	transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Button Colors */
+.btn-show {
+	background-color: #54B4D3;
+	color: white;
+}
+
+.btn-update {
+	background-color: #5cb85c;
+	color: white;
+}
+
+.btn-delete {
+	background-color: #d9534f;
+	color: white;
+}
+
+/* Hover Effects */
+.btn-show:hover {
+	background-color: #138496;
+	box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.btn-update:hover {
+	background-color: #e0a800;
+	box-shadow: 0 4px 8px rgba(255, 193, 7, 0.2);
+}
+
+.btn-delete:hover {
+	background-color: #c82333;
+	box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
+
+/* Smaller Icon Style */
+i {
+	font-size: 28px; /* Smaller icon size */
+	margin-right: 12px; /* Adds space between icon and text */
+}
+
+/* Flexbox Layout for Horizontal Alignment*/
+	.table td { 
+		vertical-align: middle;
+ 	}  
+	
+/* .product-id{ */
+/* 	display: flex; */
+/* 	gap: 10px; Adds space between images */
+/* 	flex-wrap: nowrap; Prevents wrapping to next line */
+/* }  */
+
+.product-image {
+	display: flex;
+	height:100%;
+	gap: 15px; /* Adds space between images */
+	flex-wrap: nowrap; /*Prevents wrapping to next line*/
+}
+
+.product-image img {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.product-action-buttons {
+	align-items: center;
+	gap: 13px;
+}
+
+.product-action-buttons .btn-icon {
+	width: 40px;
+	height: 40px;
+	font-size: 16px;
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile</title>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link
+	href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap"
+	rel="stylesheet">
+<style>
+body {
+	font-family: 'Roboto', sans-serif;
+}
+
+.container {
+	margin-top: 30px;
+}
+
+.form-group label {
+	font-weight: 500;
+}
+
+.form-control {
+	border-radius: 0.25rem;
+}
+
+.btn {
+	width: 100%;
+}
+
+.form-header {
+	text-align: center;
+	margin-bottom: 40px;
+}
+
+.back-btn {
+	margin-top: 20px;
+}
+
+small.errors-message {
+	color: red !important; /* Override Bootstrap */
+	font-weight: bold; /* Make it more visible */
+	display: none;
+}
+</style>
+</head>
+
+<body>
+	<section>
+		<div class="profile-container">
+			<div class="profile-header">Edit Profile</div>
+			<form id="profileForm" th:action="@{/admin/update}" method="POST">
+				<div class="form-group-custom">
+					<label for="name">Full Name</label> <input type="text" id="name"
+						name="name" th:value="${users == null ? 'N/A' : users.uName}"
+						class="form-control-custom" placeholder="Enter your full name"
+						required> <small id="nameError" class="errors-message"></small>
+				</div>
+
+				<div class="form-group-custom">
+					<label for="gender">Gender</label> <select id="gender"
+						name="gender" class="form-control-custom" required>
+						<option value="M"
+							th:selected="${users != null && users.uGender == 'M'}">Male</option>
+						<option value="F"
+							th:selected="${users != null && users.uGender == 'F'}">Female</option>
+						<option value="O"
+							th:selected="${users != null && users.uGender == 'O'}">Other</option>
+					</select>
+				</div>
+
+				<div class="form-group-custom">
+					<label for="email">Email Address</label> <input type="email"
+						id="email" name="email"
+						th:value="${users == null ? '' : users.uEmail}"
+						class="form-control-custom" placeholder="Enter your email"
+						required> <small id="emailError" class="errors-message"></small>
+				</div>
+
+				<div class="form-group-custom">
+					<label for="mobile">Mobile Number</label> <input type="text"
+						id="mobile" name="mobile"
+						th:value="${users == null ? '' : users.uContactNumber}"
+						class="form-control-custom" placeholder="Enter your mobile number"
+						required> <small id="mobileError" class="errors-message"></small>
+				</div>
+
+				<div class="form-group-custom">
+					<label for="address">Address</label> <input type="text"
+						id="address" name="address"
+						th:value="${users == null ? '' : users.uAddress}"
+						class="form-control-custom" placeholder="Enter your address"
+						required> <small id="addressError" class="errors-message"></small>
+				</div>
+
+				<button type="submit" class="btn-custom">Update Profile</button>
+			</form>
+
+			<div class="back-button-container">
+				<a th:href="@{/admin/manageprofile}">← Back to Profile</a>
+			</div>
+		</div>
+
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+		<script>
+			$(document)
+					.ready(
+							function() {
+								// Form submission validation
+								$("#profileForm")
+										.on(
+												"submit",
+												function(event) {
+													let isValid = true;
+
+													// Full Name Validation (Only letters and spaces allowed)
+													let name = $("#name").val()
+															.trim();
+													let nameRegex = /^[A-Za-z\s]+$/;
+													if (!nameRegex.test(name)) {
+														$("#nameError")
+																.text(
+																		"Full name can only contain letters and spaces.")
+																.show();
+														isValid = false;
+													} else {
+														$("#nameError").hide();
+													}
+
+													// Email Validation (Standard email format)
+													let email = $("#email")
+															.val().trim();
+													let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+													if (!emailRegex.test(email)) {
+														$("#emailError")
+																.text(
+																		"Enter a valid email address.")
+																.show();
+														isValid = false;
+													} else {
+														$("#emailError").hide();
+													}
+
+													// Mobile Number Validation (Exactly 10 Digits)
+													let mobile = $("#mobile")
+															.val().trim();
+													let mobileRegex = /^[0-9]{10}$/;
+													if (!mobileRegex
+															.test(mobile)) {
+														$("#mobileError")
+																.text(
+																		"Mobile number must be exactly 10 digits.")
+																.show();
+														isValid = false;
+													} else {
+														$("#mobileError")
+																.hide();
+													}
+
+													// Address Validation: Only letters, numbers, spaces, and ',.-'
+												    let address = $("#address").val().trim();
+												    let addressRegex = /^[A-Za-z0-9\s,.\-]+$/; // Allowed characters
+
+												    if (!addressRegex.test(address)) {
+												        $("#addressError").text("Address can only contain letters, numbers, spaces, ',', '.', and '-'").css("color", "red").show();
+												        isValid = false;
+												    } else if (address.length === 0) {
+												        $("#addressError").text("Address cannot be empty.").css("color", "red").show();
+												        isValid = false;
+												    } else {
+												        $("#addressError").hide();
+												    }
+
+													// Prevent form submission if validation fails
+													if (!isValid) {
+														event.preventDefault();
+													}
+												});
+
+								// **Real-Time Validation (Live Feedback)**
+
+								// Full Name Validation (Real-time)
+								$("#name")
+										.on(
+												"input",
+												function() {
+													let name = $(this).val()
+															.trim();
+													let nameRegex = /^[A-Za-z\s]+$/;
+													if (!nameRegex.test(name)) {
+														$("#nameError")
+																.text(
+																		"Full name can only contain letters and spaces.")
+																.css("color",
+																		"red")
+																.show();
+													} else {
+														$("#nameError").hide();
+													}
+												});
+
+								// Email Validation (Real-time)
+								$("#email")
+										.on(
+												"input",
+												function() {
+													let email = $(this).val()
+															.trim();
+													let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+													if (!emailRegex.test(email)) {
+														$("#emailError")
+																.text(
+																		"Enter a valid email address.")
+																.css("color",
+																		"red")
+																.show();
+													} else {
+														$("#emailError").hide();
+													}
+												});
+
+								// Mobile Number Validation (Real-time)
+								$("#mobile")
+										.on(
+												"input",
+												function() {
+													let mobile = $(this).val()
+															.trim();
+													let mobileRegex = /^[0-9]{10}$/;
+													if (!mobileRegex
+															.test(mobile)) {
+														$("#mobileError")
+																.text(
+																		"Mobile number must be exactly 10 digits.")
+																.css("color",
+																		"red")
+																.show();
+													} else {
+														$("#mobileError")
+																.hide();
+													}
+												});
+
+								// Address Validation (Real-time)
+								// **Real-Time Address Validation**
+								$("#address").on("input", function () {
+								    let address = $(this).val().trim();
+								    let addressRegex = /^[A-Za-z0-9\s,.\-]+$/;
+
+								    if (!addressRegex.test(address)) {
+								        $("#addressError").text("Address can only contain letters, numbers, spaces, ',', '.', and '-'").css("color", "red").show();
+								    } else {
+								        $("#addressError").hide();
+								    }
+								});
+							});
+		</script>
+	</section>
+</body>
+</html>

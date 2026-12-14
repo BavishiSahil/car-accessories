@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="adminbase::layout(~{::section})">
+<head>
+<meta charset="UTF-8">
+<title>Generate Reports</title>
+<style>
+.card {
+	transition: transform 0.2s, box-shadow 0.2s;
+	border-radius: 12px;
+}
+
+.card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn {
+	transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+	transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+	<section class="container mt-5">
+		<h2 class="mb-4 text-center fw-bold">📊 Generate Reports</h2>
+
+		<div class="row gy-4">
+			<!-- gy-4 adds spacing between rows -->
+
+			<!-- Order Reports -->
+			<div class="col-md-6">
+				<div class="card border-primary shadow">
+					<div class="card-body">
+						<h5 class="card-title">🛒 Order Reports</h5>
+						<p class="card-text">Download order details within a selected
+							date range.</p>
+						<form id="reportForm">
+							<div class="row g-3">
+								<div class="col">
+									<label class="form-label">Start Date:</label> <input
+										type="date" id="startDate" name="startDate"
+										class="form-control">
+								</div>
+								<div class="col">
+									<label class="form-label">End Date:</label> <input type="date"
+										id="endDate" name="endDate" class="form-control">
+								</div>
+							</div>
+							<div class="d-flex gap-2 mt-3">
+								<button type="button" onclick="downloadReport('csv')"
+									class="btn btn-primary">CSV</button>
+								<button type="button" onclick="downloadReport('excel')"
+									class="btn btn-success">Excel</button>
+								<button type="button" onclick="downloadReport('pdf')"
+									class="btn btn-danger">PDF</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<!-- Payment Reports -->
+			<div class="col-md-6">
+				<div class="card border-success shadow">
+					<div class="card-body">
+						<h5 class="card-title">💰 Payment Reports</h5>
+						<p class="card-text">Download payment transaction details
+							within a selected date range.</p>
+						<form id="paymentReportForm">
+							<div class="row g-3">
+								<div class="col">
+									<label class="form-label">Start Date:</label> <input
+										type="date" id="paymentStartDate" name="startDate"
+										class="form-control">
+								</div>
+								<div class="col">
+									<label class="form-label">End Date:</label> <input type="date"
+										id="paymentEndDate" name="endDate" class="form-control">
+								</div>
+							</div>
+							<div class="d-flex gap-2 mt-3">
+								<button type="button" onclick="downloadPaymentReport('csv')"
+									class="btn btn-primary">CSV</button>
+								<button type="button" onclick="downloadPaymentReport('excel')"
+									class="btn btn-success">Excel</button>
+								<button type="button" onclick="downloadPaymentReport('pdf')"
+									class="btn btn-danger">PDF</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<!-- Product Reports -->
+			<div class="col-md-6">
+				<div class="card border-warning shadow">
+					<div class="card-body">
+						<h5 class="card-title">📦 Product Reports</h5>
+						<form id="productReportForm">
+							<div class="row g-3">
+								<div class="col">
+									<label class="form-label">Start Date:</label> <input
+										type="date" id="productStartDate" name="startDate"
+										class="form-control">
+								</div>
+								<div class="col">
+									<label class="form-label">End Date:</label> <input type="date"
+										id="productEndDate" name="endDate" class="form-control">
+								</div>
+							</div>
+							<div class="d-flex gap-2 mt-3">
+								<button type="button" onclick="downloadProductReport('csv')"
+									class="btn btn-primary">CSV</button>
+								<button type="button" onclick="downloadProductReport('excel')"
+									class="btn btn-success">Excel</button>
+								<button type="button" onclick="downloadProductReport('pdf')"
+									class="btn btn-danger">PDF</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<!-- Customer Reports -->
+			<div class="col-md-6">
+				<div class="card border-dark shadow">
+					<div class="card-body">
+						<h5 class="card-title">👥 Customer Reports</h5>
+						<form id="customerReportForm">
+							<div class="row g-3">
+								<div class="col">
+									<label class="form-label">Start Date:</label> <input
+										type="date" id="customerStartDate" name="startDate"
+										class="form-control">
+								</div>
+								<div class="col">
+									<label class="form-label">End Date:</label> <input type="date"
+										id="customerEndDate" name="endDate" class="form-control">
+								</div>
+							</div>
+							<div class="d-flex gap-2 mt-3">
+								<button type="button" onclick="downloadCustomerReport('csv')"
+									class="btn btn-primary">CSV</button>
+								<button type="button" onclick="downloadCustomerReport('excel')"
+									class="btn btn-success">Excel</button>
+								<button type="button" onclick="downloadCustomerReport('pdf')"
+									class="btn btn-danger">PDF</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<!-- JavaScript Functions -->
+		<script>
+			function downloadReport(type) {
+				let startDate = document.getElementById("startDate").value;
+				let endDate = document.getElementById("endDate").value;
+				let url = `/admin/reports/orders/${type}`;
+				if (startDate && endDate)
+					url += `?startDate=${startDate}&endDate=${endDate}`;
+				window.location.href = url;
+			}
+
+			function downloadPaymentReport(type) {
+				let startDate = document.getElementById("paymentStartDate").value;
+				let endDate = document.getElementById("paymentEndDate").value;
+				let url = `/admin/reports/payments/${type}`;
+				if (startDate && endDate)
+					url += `?startDate=${startDate}&endDate=${endDate}`;
+				window.location.href = url;
+			}
+
+			function downloadProductReport(type) {
+				let startDate = document.getElementById("productStartDate").value;
+				let endDate = document.getElementById("productEndDate").value;
+				let url = `/admin/reports/products/${type}`;
+				if (startDate && endDate)
+					url += `?startDate=${startDate}&endDate=${endDate}`;
+				window.location.href = url;
+			}
+
+			function downloadCustomerReport(type) {
+				let startDate = document.getElementById("customerStartDate").value;
+				let endDate = document.getElementById("customerEndDate").value;
+				let url = `/admin/reports/customers/${type}`;
+				if (startDate && endDate)
+					url += `?startDate=${startDate}&endDate=${endDate}`;
+				window.location.href = url;
+			}
+		</script>
+	</section>
+</body>
+</html>

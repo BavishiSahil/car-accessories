@@ -1,0 +1,94 @@
+@charset "UTF-8";
+
+
+.add-category-section {
+	max-width: 600px;
+	margin: 50px auto;
+	padding: 20px;
+	background: #fff;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+}
+
+.add-category-section h2 {
+	text-align: center;
+	margin-bottom: 20px;
+	color: #343a40;
+}
+
+.add-category-form-group {
+	margin-bottom: 15px;
+}
+
+.add-category-form-group label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+	color: #495057;
+}
+
+.add-category-form-group input {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #ced4da;
+	border-radius: 5px;
+	font-size: 16px;
+}
+
+.add-category-form-group input:focus {
+	border-color: #80bdff;
+	outline: none;
+	box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+}
+
+.form-text-invalid {
+	color: red;
+	font-size: 12px;
+	display: none;
+}
+
+.form-text-invalid.show {
+	display: block;
+}
+
+.add-category-form-buttons {
+	text-align: center;
+}
+
+.btn-manage-category {
+	padding: 10px 20px;
+	font-size: 16px;
+	border-radius: 5px;
+	margin: 0 10px;
+	transition: all 0.3s ease;
+}
+
+.btn-manage-category-primary {
+	background-color: #007bff;
+	color: white;
+	border: none;
+}
+
+.btn-manage-category-primary:hover {
+	background-color: #0056b3;
+}
+
+.btn-manage-category-secondary {
+	background-color: #6c757d;
+	color: white;
+	border: none;
+}
+
+.btn-manage-category-secondary:hover {
+	background-color: #5a6268;
+}
+
+@media ( max-width : 576px) {
+	.add-category-section {
+		padding: 15px;
+	}
+	.btn-manage-category {
+		font-size: 14px;
+		padding: 8px 16px;
+	}
+}

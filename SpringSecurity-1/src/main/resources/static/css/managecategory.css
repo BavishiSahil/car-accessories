@@ -1,0 +1,175 @@
+@charset "UTF-8";
+
+.table {
+	table-layout: auto;
+	height: 100%; /* Enforces fixed column widths */
+}
+
+body.manage-categories-body {
+	font-family: 'Roboto', sans-serif;
+	margin: 0;
+	padding: 0;
+	background-color: #f8f9fa;
+	color: #333;
+}
+
+.manage-categories-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 20px;
+}
+
+.manage-categories-header {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.manage-categories-header h1 {
+	margin: 0;
+	font-size: 2.5rem;
+	color: #007bff;
+}
+
+.manage-categories-header p {
+	margin: 5px 0;
+	color: #666;
+}
+
+.add-category-section {
+	background: #fff;
+	padding: 20px;
+	margin-bottom: 20px;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	display: none;
+}
+
+.add-category-section h2 {
+	font-size: 1.5rem;
+	margin-bottom: 15px;
+}
+
+.add-category-form-group {
+	margin-bottom: 15px;
+}
+
+.add-category-form-group label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+.add-category-form-group input, .add-category-form-group textarea {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 1rem;
+}
+
+.add-category-form-group input[type="file"] {
+	padding: 3px;
+}
+
+.add-category-form-buttons {
+	display: flex;
+	gap: 10px;
+}
+
+.btn-manage-category {
+	padding: 10px 20px;
+	font-size: 1rem;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: background 0.3s;
+}
+
+.btn-manage-category-primary {
+	background-color: #007bff;
+	color: #fff;
+}
+
+.btn-manage-category-primary:hover {
+	background-color: #0056b3;
+}
+
+.btn-manage-category-secondary {
+	background-color: #6c757d;
+	color: #fff;
+}
+
+.btn-manage-category-secondary:hover {
+	background-color: #565e64;
+}
+
+.categories-list-section {
+	background: #fff;
+	border-radius: 8px;
+	padding: 20px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.categories-list-section table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.categories-list-section th, .categories-list-section td {
+	padding: 15px;
+	text-align: left;
+	border-bottom: 1px solid #ddd;
+}
+
+.categories-list-section th {
+	background-color: #f8f9fa;
+}
+
+.categories-list-section tr:hover {
+	background-color: #f1f1f1;
+}
+
+.category-action-buttons {
+	display: flex;
+	gap: 10px;
+}
+
+.category-action-buttons .btn-manage-category {
+	padding: 5px 10px;
+	font-size: 0.9rem;
+}
+
+.btn-category-edit {
+	background-color: #5cb85c;
+	color: #fff;
+}
+
+.btn-category-edit:hover {
+	background-color: rgb(64, 128, 128);
+}
+
+.btn-category-delete {
+	background-color: #dc3545;
+	color: #fff;
+}
+
+.btn-category-delete:hover {
+	background-color: #b21f2d;
+}
+
+/* .add-category-form-group input:invalid { */
+/* 	border-color: red; */
+/* } */
+
+.add-category-form-group input:valid {
+	border-color: green;
+}
+
+small.form-text-invalid {
+	color: red;
+	display: none;
+}
+
+input:invalid ~ .form-text-invalid {
+	display: block;
+}
